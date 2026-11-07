@@ -85,7 +85,24 @@
               <source src="Terraform Web Capstone/video/VIDEO DEMO.mp4" type="video/mp4">
               Your browser does not support the video tag.
             </video>
+            <p style="margin-top:0.75rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">This walkthrough shows the complete project infrastructure being deployed through the CI/CD pipeline, demonstrating how the Terraform configuration provisions the AWS environment aswell as destroying it fully using Github Actions.</p>
           </div>
+
+          <section class="artifact-box" aria-labelledby="attack-simulations-title" style="background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
+            <h3 id="attack-simulations-title" style="color:var(--color-accent);margin-bottom:1rem;">Attack Simulations</h3>
+            <h4 style="margin-bottom:0.75rem;">DoS Attack Simulation</h4>
+            <p style="margin-bottom:0.75rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">A controlled high-volume request simulation demonstrating the capstone's AWS WAF rate-based protection.</p>
+            <video controls preload="metadata" aria-label="DoS attack simulation video demonstration" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+              <source src="Terraform Web Capstone/Attack Simulations/DOS ATTACK/DOS VIDEO DEMO.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">How I Simulated the Attack</h4>
+            <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">For this controlled test, I entered the target URL and request count into a Python script. It sent the HTTP GET requests sequentially, displayed each response status, and counted HTTP 403 responses separately from other responses and connection errors. The test was intended to exercise the WAF on an authorized project endpoint.</p>
+
+            <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">How the AWS WAF Rule Works</h4>
+            <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">The rate-based rule aggregates requests by source IP. When an IP exceeds the configured request limit during the evaluation window, AWS WAF blocks requests from that IP. It continuously reevaluates the rate, so blocking applies while the rate remains over the limit rather than for a separate fixed ban duration. CloudWatch metrics and sampled requests are enabled to help monitor the rule.</p>
+            <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;"><strong style="color:var(--color-text-light);">Configuration note:</strong> The accompanying <code>rule.md</code> describes a limit of 100 requests per IP in 60 seconds, but the current <code>waf.tf</code> sets the limit to 2,000 and does not specify an evaluation window. Confirm which configuration was deployed for the recorded test before treating either threshold as the demo's exact setting.</p>
+          </section>
 
           <div class="screenshot-gallery" style="display:flex;flex-direction:column;gap:var(--spacing-md);">
             <div class="screenshot-item">
@@ -247,7 +264,7 @@ Private EC2 -> NAT Gateway -> Internet Gateway -> Internet</code></pre>
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Security Design for Defense in Depth</h4>
           <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">This project was intentionally designed around defense in depth rather than relying on a single security control.</p>
           <ol style="margin:var(--spacing-sm) 0 0 1.25rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.6rem;">
-            <li><strong style="color:var(--color-text-light);">Web application protection:</strong> AWS WAF sits in front of the ALB and inspects incoming traffic. Future testing will validate it against directory traversal, injection-style requests, suspicious URL patterns, and controlled high-volume request simulations. <em>Attack simulations are planned and have not been simulated yet.</em></li>
+            <li><strong style="color:var(--color-text-light);">Web application protection:</strong> AWS WAF sits in front of the ALB and inspects incoming traffic. A controlled high-volume request simulation is documented in the Attack Simulations section; testing other request patterns remains planned.</li>
             <li><strong style="color:var(--color-text-light);">Network segmentation:</strong> EC2 web servers live in private subnets across multiple Availability Zones, limiting exposure while adding redundancy.</li>
             <li><strong style="color:var(--color-text-light);">No SSH exposure:</strong> Administration goes through AWS Systems Manager Session Manager instead of opening port 22.</li>
             <li><strong style="color:var(--color-text-light);">Least-privilege IAM:</strong> IAM roles and policies grant users and services only the permissions required for their job (PoLP).</li>
@@ -256,8 +273,8 @@ Private EC2 -> NAT Gateway -> Internet Gateway -> Internet</code></pre>
           </ol>
 
           <div class="artifact-box" style="background:var(--glass-bg);padding:1.5rem;border-radius:var(--radius-md);margin-top:var(--spacing-md);border:1px solid var(--glass-border);">
-            <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Planned Security Validation</h4>
-            <p style="margin:0;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">The infrastructure screenshots and video demonstration document the deployed environment. Controlled security testing to validate the WAF and monitoring pipeline, including the full lifecycle of <strong style="color:var(--color-text-light);">Attack &rarr; Detection/Filtering &rarr; Logging &rarr; Investigation</strong>, is still planned and has not yet been completed.</p>
+            <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Security Validation</h4>
+            <p style="margin:0;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">A controlled DoS simulation is documented in the Attack Simulations section. Further testing and review of the complete <strong style="color:var(--color-text-light);">Attack &rarr; Detection/Filtering &rarr; Logging &rarr; Investigation</strong> lifecycle remain planned.</p>
           </div>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Availability &amp; Scaling</h4>
