@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LAN Terminal Chat - Zayan Parpia</title>
+  <meta name="description" content="A Python TCP chat application for LAN group messaging and direct peer-to-peer conversations.">
+  <meta name="author" content="Zayan Parpia">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="projects.html" class="nav-link active">Projects</a></li>
+        <li><a href="experience.html" class="nav-link">Experience</a></li>
+        <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" style="padding-top:120px;padding-bottom:40px;">
+    <div class="container">
+      <div class="project-detail-header">
+        <h1 class="section-title">LAN Terminal Chat</h1>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <a href="projects.html#card-lan-chat" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            Back to Projects
+          </a>
+          <a href="https://github.com/ZayanParpia/Python-Terminal-Chat-App" target="_blank" rel="noopener noreferrer" class="github-link" title="View LAN Terminal Chat on GitHub" aria-label="View LAN Terminal Chat on GitHub" style="color:var(--color-text-light);display:inline-flex;align-items:center;">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32" aria-hidden="true">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.653.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="project-content-wrapper">
+        <div class="project-visuals">
+          <div class="screenshot-item">
+            <div class="screenshot-meta">
+              <h4>Application Architecture</h4>
+              <p>The server handles group-chat clients and coordinates direct-message requests; accepted DMs connect peers directly.</p>
+            </div>
+            <img src="LAN Project/Diagram.png" alt="LAN Terminal Chat architecture diagram" class="main-image">
+          </div>
+
+          <div class="artifact-box" style="background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
+            <h4 style="color:var(--color-accent);margin-bottom:1rem;">Video Demonstration</h4>
+            <video controls preload="metadata" aria-label="LAN Terminal Chat video demonstration" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+              <source src="LAN Project/Video Demo/DEMO.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+
+        <div class="project-info">
+          <h3>What I Built</h3>
+          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">A text-based Python chat application that uses TCP sockets for group messages and direct peer-to-peer conversations. The server listens for group-chat clients on port 5512; direct messages use a separate connection on port 2009. The current implementation uses Python standard-library modules and does not require third-party packages.</p>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">How It Works</h4>
+          <ol style="margin:var(--spacing-sm) 0 0 1.25rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.6rem;">
+            <li><strong style="color:var(--color-text-light);">Start the server:</strong> <code>Server.py</code> asks which IP address to bind to and listens on port 5512. It tracks connected sockets and IP addresses, starts a handler thread per client, and runs a background worker to write queued messages to exports and broadcast them.</li>
+            <li><strong style="color:var(--color-text-light);">Connect clients:</strong> <code>Client.py</code> prompts for a terminal text color, server IP, and port. It starts a receiver thread while the main thread waits for terminal input.</li>
+            <li><strong style="color:var(--color-text-light);">Group chat:</strong> Clients send UTF-8 messages to the server. The server queues each payload with its sender IP and receive time, then formats, exports, and broadcasts it. Clients also export data received from the server.</li>
+            <li><strong style="color:var(--color-text-light);">Request a direct message:</strong> <code>!LIST</code> returns connected IPs and current indexes. A client sends <code>!DM:INDEX</code>; the target can accept with <code>y</code> or decline with <code>n</code>. On acceptance, the target starts <code>DM.py</code> as a listener on port 2009, while the requester starts <code>DM_RECEIVE.py</code> to connect to the target IP. Both leave the group-chat connection first.</li>
+            <li><strong style="color:var(--color-text-light);">Exchange direct messages:</strong> The peers send messages over their separate TCP connection. The DM scripts use receiver threads and write sent and received messages to their respective export files.</li>
+          </ol>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Project Files</h4>
+          <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.35rem;">
+            <li><code>Server.py</code> handles group connections, client lists, DM requests, broadcasts, and server exports.</li>
+            <li><code>Client.py</code> connects to the server, handles terminal input and received messages, and starts the DM flow.</li>
+            <li><code>DM.py</code> listens for an accepted direct connection; <code>DM_RECEIVE.py</code> connects to that peer.</li>
+          </ul>
+
+          <div class="artifact-box">
+            <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Run the Project</h4>
+            <p style="margin:0 0 0.5rem;color:var(--color-text-gray);font-size:0.9rem;">Terminal 1 — start the server:</p>
+            <pre><code>python Server.py</code></pre>
+            <p style="margin:0.75rem 0 0.5rem;color:var(--color-text-gray);font-size:0.9rem;">Terminal 2 and later — start clients:</p>
+            <pre><code>python Client.py</code></pre>
+            <p style="margin-top:0.75rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Enter the server's reachable IP address and port 5512. Connected peers also need to be able to reach the DM listener on port 2009.</p>
+          </div>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Commands</h4>
+          <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.35rem;">
+            <li><code>!LIST</code> asks the server for connected client IPs and their current indexes.</li>
+            <li><code>!DM</code> prints the direct-message instructions; <code>!DM:INDEX</code> requests a DM with the client at that index.</li>
+            <li><code>y</code> accepts or <code>n</code> declines an incoming DM request.</li>
+            <li><code>!CLOSE</code> closes the group-chat connection. In the DM scripts, it sends the text and then exits the process.</li>
+          </ul>
+          <p style="margin-top:0.5rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Indexes come from the server's current connection list and can change when clients disconnect.</p>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Client Rate Limit</h4>
+          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">A daemon thread increments <code>rate_timer</code> once per second and resets it at 10. The normal-message path blocks sending when <code>rate_limit &gt; 6</code> while <code>rate_timer &lt; 10</code>; the blocked path resets <code>rate_limit</code> when the timer reaches 0. The active counter is <code>rate_timer</code> (the name <code>timer_seconds</code> is also reused for a function, replacing the module-level value).</p>
+          <div class="artifact-box" style="margin-top:var(--spacing-sm);">
+            <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Rate Limit Demonstration</h4>
+            <video controls preload="metadata" aria-label="LAN Terminal Chat client rate limit demonstration" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+              <source src="LAN Project/Video Demo/Rate_limit.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Message Exports</h4>
+          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">The scripts create <code>EXPORT/</code> when needed. The server exports group-chat payloads with sender IP and timestamp; clients export received server data. DM scripts record sent messages as <code>YOU</code> and received messages with a peer label. Existing <code>EXPORT.md</code> files cause the server and DM scripts to choose date-named files; the client uses a date-and-time name.</p>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Error Handling and Limitations</h4>
+          <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.4rem;">
+            <li>The client retries the server-address prompt after <code>socket.gaierror</code>. Its main send loop catches <code>OSError</code> without displaying a message, and its receiver returns when it catches <code>ConnectionAbortedError</code>.</li>
+            <li>The server removes a client after <code>!CLOSE</code>, an empty payload, or its caught connection-reset path. The current <code>except ConnectionResetError or ConnectionAbortedError</code> expression evaluates to <code>ConnectionResetError</code>, so it does not catch <code>ConnectionAbortedError</code>.</li>
+            <li><code>DM.py</code> exits on <code>KeyboardInterrupt</code> and stops receiving on an empty payload. <code>DM_RECEIVE.py</code> also stops on an empty payload, and its send loop catches <code>OSError</code> without reporting it.</li>
+            <li>Other file, socket, and input errors are not covered and may terminate the relevant script or thread.</li>
+          </ul>
+          <p style="margin-top:0.75rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Messages are plain text over TCP, with no encryption or authentication. Calls to <code>recv(1024)</code> read up to 1024 bytes at a time; the protocol does not define explicit message lengths or reject longer messages.</p>
+
+          <div class="card-tags" style="margin-top:var(--spacing-md);">
+            <span class="tiny-tag">Python</span>
+            <span class="tiny-tag">TCP Sockets</span>
+            <span class="tiny-tag">Networking</span>
+            <span class="tiny-tag">Peer-to-Peer</span>
+            <span class="tiny-tag">Threading</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Zayan Parpia. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        menuToggle.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+  </script>
+</body>
+
+</html>

@@ -346,6 +346,9 @@
                     <a href="#card-subnetting" class="sidebar-item sidebar-project" onclick="scrollToCategory(event, 'card-subnetting', this)">Subnetting Playground</a>
                     <a href="#card-backup" class="sidebar-item sidebar-project" onclick="scrollToCategory(event, 'card-backup', this)">Automatic Backup System</a>
                     
+                    <!-- Python Projects Category -->
+                    <a href="#python-projects" class="sidebar-item sidebar-category" onclick="scrollToCategory(event, 'python-projects', this)">Python Projects</a>
+                    <a href="#card-lan-chat" class="sidebar-item sidebar-project" onclick="scrollToCategory(event, 'card-lan-chat', this)">LAN Terminal Chat</a>
                     <!-- App Dev Category -->
                     <a href="#app-dev" class="sidebar-item sidebar-category" onclick="scrollToCategory(event, 'app-dev', this)">App Development</a>
                     <a href="#card-obstrue" class="sidebar-item sidebar-project" onclick="scrollToCategory(event, 'card-obstrue', this)">Obstrue</a>
@@ -771,6 +774,33 @@
                 </div>
             </div>
 
+            <!-- PYTHON PROJECTS -->
+            <div class="project-category fade-in" id="python-projects">
+                <h2 class="category-title">Python Projects</h2>
+                <div class="projects-grid">
+
+                    <article class="project-card" id="card-lan-chat" role="link" tabindex="0" aria-label="Open LAN Terminal Chat project" onclick="if (!event.target.closest('a, video, audio, button')) window.location.href='lan-project.html';" onkeydown="if (event.key === 'Enter' && !event.target.closest('a, video, audio, button')) window.location.href='lan-project.html';">
+                        <div class="card-image-wrapper">
+                            <img src="LAN Project/Diagram.png" alt="LAN Terminal Chat architecture diagram">
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">LAN Terminal Chat</h3>
+                            <p class="card-description">
+                                A Python TCP chat app where a server broadcasts LAN group messages and coordinates direct peer-to-peer chats. Includes indexed user discovery, DM requests, and message exports.
+                            </p>
+                            <div class="card-tags">
+                                <span class="tiny-tag">Python</span>
+                                <span class="tiny-tag">TCP Sockets</span>
+                                <span class="tiny-tag">Networking</span>
+                                <span class="tiny-tag">Threading</span>
+                            </div>
+                            <a class="card-action" href="lan-project.html">View Project</a>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
             <!-- APP DEVELOPMENT -->
             <div class="project-category fade-in" id="app-dev">
                 <h2 class="category-title">App Development</h2>
@@ -806,6 +836,7 @@
 
                 </div>
             </div>
+
             </div> <!-- End of .project-content-main -->
         </div> <!-- End of .container -->
     </section>
