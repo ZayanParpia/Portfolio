@@ -41,8 +41,32 @@ Use `!LIST` to ask the server for the connected IP addresses and their current i
 The server sends a DM request to the selected client. That client is prompted to enter `y` or `n`:
 
 - If accepted, the receiving client closes its group-chat connection and starts `DM.py` as a listener on port `2009`.
-- The server sends the requester a message containing the target IP address. The requesting client closes its group-chat connection and calls `DM_RECEIVE.py` to connect to that IP on port `2009`.
+- The server sends the requester a message in the form `SERVER: DM |<target IP>`. The requesting client closes its group-chat connection and calls `DM_RECEIVE.py` to connect to that IP on port `2009`.
 - If declined, the server sends a rejection message to the requester.
+
+### How the DM process uses the three DM-related modules
+
+The request starts in `Client.py`, but `DM.py` and `DM_RECEIVE.py` act as the two ends of a separate direct TCP connection:
+
+1. The requester and target first remain connected to `Server.py` on port `5512`.
+2. The requester enters `!LIST`, then `!DM:<index>`.
+3. `Server.py` looks up the requested index in `ip_addresses` and sends the target a `DM REQUEST` message.
+4. If the target accepts, `Client.py` closes the group-chat socket and calls `DM.DM_START()`.
+5. `DM.py` binds to `0.0.0.0:2009`, listens, accepts the connection, and starts its receiver thread.
+6. `Server.py` also sends `SERVER: DM |<target IP>` to the requester.
+7. The requester’s `Client.py` closes its group-chat socket and calls `DM_RECEIVE.start(dm_ip)`.
+8. `DM_RECEIVE.py` connects to the target on port `2009`. It has a sending loop and a separate daemon receiver thread. It does not contact the group-chat server while this DM connection is active.
+
+Both DM programs can therefore exchange and log messages directly with the peer. The original server is no longer part of the message path after the two DM sockets connect.
+
+### How the list works
+
+`Server.py` keeps two parallel lists:
+
+- `connections` contains the connected client sockets.
+- `ip_addresses` contains the IP address reported for each socket.
+
+The position of a client in both lists is its DM index. `!LIST` enumerates `ip_addresses`, so the client receives lines such as `[0]: 192.168.1.10`. `!DM:INDEX` uses that same position to select a socket and IP address. Because entries are removed when a client disconnects or is kicked, indexes are not permanent IDs and can change after a removal.
 
 ### 5. Exchange direct messages
 
@@ -76,19 +100,51 @@ The server and DM scripts use `EXPORT.md` when it does not exist. If it already 
 
 ## ⏱️ Client rate limit
 
-`Client.py` starts a daemon thread that increments `rate_timer` once per second and resets it at `10`. The normal-message path checks whether `rate_limit > 6` and `rate_timer < 10`. When that condition is true, the client displays a wait message instead of sending the message. It resets `rate_limit` when `rate_timer` is `0` in that blocked path.
+`Client.py` starts a daemon thread that increments `rate_timer` once per second and resets it at `10`. The normal-message path checks whether `rate_limit > 10` and `rate_timer < 10`. When that condition is true, the client displays a wait message instead of sending the message. It resets `rate_limit` when `rate_timer` is `0` in that blocked path.
 
 The name `timer_seconds` is used both for a module-level value and for a function. Defining the function replaces the value bound to that name. The counter used by the rate check is `rate_timer`.
 
 ## ⚠️ Error handling
 
-- `Client.py` retries the server-address prompt when `socket.gaierror` occurs.
-- The client’s main send loop catches `OSError` without displaying a message. Its receiver returns when it catches `ConnectionAbortedError`.
-- `Server.py` removes a client from its connection and IP lists when the client sends `!CLOSE`, sends an empty payload, or triggers the caught connection-reset path.
-- The server uses `except ConnectionResetError or ConnectionAbortedError`. In Python, that expression selects `ConnectionResetError`, so `ConnectionAbortedError` is not caught by that clause.
-- `DM.py` exits the process when it catches `KeyboardInterrupt`. Its receive loop stops when the socket returns an empty payload.
-- `DM_RECEIVE.py` stops receiving when the socket returns an empty payload. Its send loop catches `OSError` and ignores it.
-- File, socket, and input errors not covered by these handlers can terminate the relevant script or thread.
+### Removing clients and disconnects
+
+- `Client.py` sends `!CLOSE` before closing its group-chat socket, allowing `Server.py` to find and remove that client through the same close path as an empty payload.
+- `Server.py` removes a client by finding the socket’s index in `connections`, removing that socket, and removing the same index from `ip_addresses`. It then closes the socket and prints a disconnect message.
+- The server also handles `ConnectionResetError` in the receiving loop and performs the same list removal. Its exception clause is written as `except ConnectionResetError or ConnectionAbortedError`; in Python this means `ConnectionResetError` is caught, while `ConnectionAbortedError` is not caught by that specific clause.
+- The client receiver returns on `ConnectionAbortedError`. The main client sender suppresses `OSError` so a send failure does not print an error, but it does not necessarily reconnect the client.
+- In `DM.py`, an empty receive payload ends that receive loop. Pressing `Ctrl+C` raises `KeyboardInterrupt` and calls `os._exit(0)`. In `DM_RECEIVE.py`, an empty receive payload returns from the receiver thread, while `OSError` in the send loop is ignored.
+
+These handlers contain normal, expected disconnect cases and prevent disconnected socket operations from remaining active. File, socket, input, or conversion errors outside these handlers can still terminate the relevant script or thread.
+
+### Invalid DM indexes
+
+The server converts the text after `!DM:` to an integer and checks whether the integer is in the range `0 <= index < len(connections)`. If the conversion fails, it sends `Invalid DM Input` to the requesting client.
+
+If the integer is valid but outside the list range, it will send as a normal message, and the function for DM will not fire. 
+In `Client.py`, entering the exact text `!DM:` prints a reminder instead of sending it. Entering `!DM:abc` sends the payload to the server, where the server’s `ValueError` handler returns `Invalid DM Input`.
+
+### Invalid DM input and input validation
+
+`Client.py` blocks the exact normal-message inputs `"SERVER: DM |"` and `"DM REQUEST"` because those are server-generated notification formats. It does not block every message containing the letters “server”; the validation is a check for these exact reserved strings. `SERVER:KICK` is handled when received as a server notification rather than in the normal client-send branch.
+
+This is input validation on the client side, but it is only a UI-level restriction. The server also parses commands and validates DM input separately. Reserved prefixes and command formats do not make the system secure because the code uses plain text and has no authentication or cryptographic validation.
+
+### Other input and socket errors
+
+- `Client.py` retries the server-address prompt when `socket.gaierror` occurs while resolving or connecting to the entered server.
+- The port prompt converts the entered value with `int()`; a non-integer port may raise `ValueError` without a dedicated handler.
+- The sender loops in `DM.py` and `DM_RECEIVE.py` catch or avoid selected send/interrupt cases, but malformed socket state or unhandled conversion errors can still stop a process.
+
+## 🧵 Why the project uses multithreading
+
+Each script uses threads to keep network receiving separate from terminal input:
+
+- `Server.py` starts one handler thread per client, one broadcast thread, and a server-command thread.
+- `Client.py` runs `receive()` separately while the main thread waits for input.
+- `DM.py` starts a receiver thread while its main thread waits for typed direct messages.
+- `DM_RECEIVE.py` starts a receiver thread in the same way.
+
+Without separate receive threads, each terminal could block on `recv()` or `input()` and miss messages from the opposite direction. Threads allow sending and receiving to occur concurrently. The server needs them as well so that it can accept and handle multiple clients instead of blocking on a single client’s socket.
 
 ## 🔌 Network and message details
 

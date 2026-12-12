@@ -79,22 +79,23 @@
 
         <div class="project-info">
           <h3>What I Built</h3>
-          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">A text-based Python chat application that uses TCP sockets for group messages and direct peer-to-peer conversations. The server listens for group-chat clients on port 5512; direct messages use a separate connection on port 2009. The current implementation uses Python standard-library modules and does not require third-party packages.</p>
+          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">A text-based Python chat application built with TCP sockets for group messages and direct peer-to-peer conversations. Group-chat clients connect to the server on port 5512; accepted direct messages move to a separate peer connection on port 2009. The chat code uses Python standard-library modules and requires no third-party packages. <code>Server.py</code> imports <code>tkinter</code> but does not create a GUI.</p>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">How It Works</h4>
           <ol style="margin:var(--spacing-sm) 0 0 1.25rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.6rem;">
-            <li><strong style="color:var(--color-text-light);">Start the server:</strong> <code>Server.py</code> asks which IP address to bind to and listens on port 5512. It tracks connected sockets and IP addresses, starts a handler thread per client, and runs a background worker to write queued messages to exports and broadcast them.</li>
+            <li><strong style="color:var(--color-text-light);">Start the server:</strong> <code>Server.py</code> asks which IP address to bind to and listens on port 5512. It tracks client sockets and IP addresses, starts a handler thread for each client, and uses a background broadcast worker to write queued messages to the server export and send them to connected clients.</li>
             <li><strong style="color:var(--color-text-light);">Connect clients:</strong> <code>Client.py</code> prompts for a terminal text color, server IP, and port. It starts a receiver thread while the main thread waits for terminal input.</li>
-            <li><strong style="color:var(--color-text-light);">Group chat:</strong> Clients send UTF-8 messages to the server. The server queues each payload with its sender IP and receive time, then formats, exports, and broadcasts it. Clients also export data received from the server.</li>
-            <li><strong style="color:var(--color-text-light);">Request a direct message:</strong> <code>!LIST</code> returns connected IPs and current indexes. A client sends <code>!DM:INDEX</code>; the target can accept with <code>y</code> or decline with <code>n</code>. On acceptance, the target starts <code>DM.py</code> as a listener on port 2009, while the requester starts <code>DM_RECEIVE.py</code> to connect to the target IP. Both leave the group-chat connection first.</li>
-            <li><strong style="color:var(--color-text-light);">Exchange direct messages:</strong> The peers send messages over their separate TCP connection. The DM scripts use receiver threads and write sent and received messages to their respective export files.</li>
+            <li><strong style="color:var(--color-text-light);">Group chat:</strong> Clients send UTF-8 text to the server. The server queues each message with its sender IP and receive time, then formats and broadcasts it; clients also save received server data to their own exports.</li>
+            <li><strong style="color:var(--color-text-light);">Request a direct message:</strong> <code>!LIST</code> shows connected IPs and their current indexes. Send <code>!DM:INDEX</code> to request a DM with that client; they can accept with <code>y</code> or decline with <code>n</code>. On acceptance, the target closes the group-chat connection and starts <code>DM.py</code> listening on port 2009. The requester receives the target IP from the server, closes its group-chat connection, and starts <code>DM_RECEIVE.py</code>.</li>
+            <li><strong style="color:var(--color-text-light);">Exchange direct messages:</strong> <code>DM_RECEIVE.py</code> connects to the target's listener. The two DM scripts then exchange messages over a separate peer-to-peer TCP connection; the group-chat server is no longer in the message path.</li>
           </ol>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Project Files</h4>
           <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.35rem;">
-            <li><code>Server.py</code> handles group connections, client lists, DM requests, broadcasts, and server exports.</li>
-            <li><code>Client.py</code> connects to the server, handles terminal input and received messages, and starts the DM flow.</li>
-            <li><code>DM.py</code> listens for an accepted direct connection; <code>DM_RECEIVE.py</code> connects to that peer.</li>
+            <li><code>Server.py</code> accepts group-chat connections, handles client lists and DM requests, broadcasts messages, and exports server messages.</li>
+            <li><code>Client.py</code> connects to the server, handles terminal input and received messages, and starts the DM handoff.</li>
+            <li><code>DM.py</code> listens for one accepted direct connection; <code>DM_RECEIVE.py</code> connects to that listener. Both support sending, receiving, and exporting DM messages.</li>
+            <li><code>EXPORT/</code> is created as needed for message logs; <code>Diagram.png</code> shows the application flow.</li>
           </ul>
 
           <div class="artifact-box">
@@ -103,20 +104,20 @@
             <pre><code>python Server.py</code></pre>
             <p style="margin:0.75rem 0 0.5rem;color:var(--color-text-gray);font-size:0.9rem;">Terminal 2 and later — start clients:</p>
             <pre><code>python Client.py</code></pre>
-            <p style="margin-top:0.75rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Enter the server's reachable IP address and port 5512. Connected peers also need to be able to reach the DM listener on port 2009.</p>
+            <p style="margin-top:0.75rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Enter the server's reachable IP address and port 5512. The machines must be able to reach one another; for DMs, the requester must also be able to connect to the target's port 2009.</p>
           </div>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Commands</h4>
           <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.35rem;">
             <li><code>!LIST</code> asks the server for connected client IPs and their current indexes.</li>
-            <li><code>!DM</code> prints the direct-message instructions; <code>!DM:INDEX</code> requests a DM with the client at that index.</li>
+            <li><code>!DM</code> sends the command and prints the direct-message instructions; <code>!DM:INDEX</code> requests a DM with the client at that index.</li>
             <li><code>y</code> accepts or <code>n</code> declines an incoming DM request.</li>
             <li><code>!CLOSE</code> closes the group-chat connection. In the DM scripts, it sends the text and then exits the process.</li>
           </ul>
-          <p style="margin-top:0.5rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Indexes come from the server's current connection list and can change when clients disconnect.</p>
+          <p style="margin-top:0.5rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Indexes are positions in the server's parallel connection and IP-address lists, not permanent user IDs. They can change when a client disconnects. The client reminds you when you enter exactly <code>!DM:</code>; an unparseable index such as <code>!DM:abc</code> receives <code>Invalid DM Input</code>. A numeric index outside the active list range follows the normal-message path instead of starting a DM.</p>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Client Rate Limit</h4>
-          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">A daemon thread increments <code>rate_timer</code> once per second and resets it at 10. The normal-message path blocks sending when <code>rate_limit &gt; 6</code> while <code>rate_timer &lt; 10</code>; the blocked path resets <code>rate_limit</code> when the timer reaches 0. The active counter is <code>rate_timer</code> (the name <code>timer_seconds</code> is also reused for a function, replacing the module-level value).</p>
+          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">A daemon thread increments <code>rate_timer</code> once per second and resets it at 10. For normal messages, the client displays a wait message instead of sending when <code>rate_limit &gt; 10</code> while <code>rate_timer &lt; 10</code>; the blocked path resets <code>rate_limit</code> when the timer reaches 0. The rate check uses <code>rate_timer</code>; the name <code>timer_seconds</code> is also reused for a function, replacing the module-level value.</p>
           <div class="artifact-box" style="margin-top:var(--spacing-sm);">
             <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Rate Limit Demonstration</h4>
             <video controls preload="metadata" aria-label="LAN Terminal Chat client rate limit demonstration" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
@@ -126,7 +127,10 @@
           </div>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Message Exports</h4>
-          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">The scripts create <code>EXPORT/</code> when needed. The server exports group-chat payloads with sender IP and timestamp; clients export received server data. DM scripts record sent messages as <code>YOU</code> and received messages with a peer label. Existing <code>EXPORT.md</code> files cause the server and DM scripts to choose date-named files; the client uses a date-and-time name.</p>
+          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">The scripts create <code>EXPORT/</code> relative to the directory they run from. The server logs group-chat payloads with sender IP and timestamp; clients log received server data. DM scripts label sent messages <code>YOU</code> and identify received messages by peer. The server and DM scripts use <code>EXPORT.md</code> unless it already exists, then choose a date-named file; the client switches to a date-and-time filename when its default already exists.</p>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Concurrency and Network Design</h4>
+          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">Receiving runs on separate threads so terminal input does not block incoming messages. The server uses a handler thread per client, a broadcast worker, and a command thread to serve multiple clients. All traffic is plain UTF-8 text over TCP: the code reads up to 1024 bytes per <code>recv()</code> call and does not implement message framing, encryption, or authentication. The client retries the server address after a DNS lookup failure, but selected send errors are suppressed and some unhandled file, socket, or input errors can still stop a script or thread.</p>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Error Handling and Limitations</h4>
           <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.4rem;">
@@ -135,8 +139,6 @@
             <li><code>DM.py</code> exits on <code>KeyboardInterrupt</code> and stops receiving on an empty payload. <code>DM_RECEIVE.py</code> also stops on an empty payload, and its send loop catches <code>OSError</code> without reporting it.</li>
             <li>Other file, socket, and input errors are not covered and may terminate the relevant script or thread.</li>
           </ul>
-          <p style="margin-top:0.75rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Messages are plain text over TCP, with no encryption or authentication. Calls to <code>recv(1024)</code> read up to 1024 bytes at a time; the protocol does not define explicit message lengths or reject longer messages.</p>
-
           <div class="card-tags" style="margin-top:var(--spacing-md);">
             <span class="tiny-tag">Python</span>
             <span class="tiny-tag">TCP Sockets</span>
