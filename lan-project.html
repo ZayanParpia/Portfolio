@@ -43,6 +43,9 @@
             </svg>
           </a>
         </div>
+        <div class="project-meta-top" style="margin-top:0.25rem;">
+          <p class="project-date" style="margin:0;font-style:italic;color:var(--color-text-gray);">Dec 8, 2026</p>
+        </div>
       </div>
     </div>
   </section>
@@ -56,8 +59,14 @@
               <h4>Application Architecture</h4>
               <p>The server handles group-chat clients and coordinates direct-message requests; accepted DMs connect peers directly.</p>
             </div>
-            <img src="LAN Project/Diagram.png" alt="LAN Terminal Chat architecture diagram" class="main-image">
+            <button class="terraform-diagram-trigger lan-diagram-trigger" id="lan-diagram-trigger" type="button" aria-label="Open LAN Terminal Chat architecture diagram full screen">
+              <img src="LAN Project/Diagram.png" alt="LAN Terminal Chat architecture diagram" class="main-image">
+            </button>
           </div>
+          <dialog class="terraform-diagram-viewer lan-diagram-viewer" id="lan-diagram-viewer" aria-label="Full-screen LAN Terminal Chat architecture diagram">
+            <button class="terraform-diagram-close" id="lan-diagram-close" type="button" aria-label="Close architecture diagram">&times;</button>
+            <img src="LAN Project/Diagram.png" alt="LAN Terminal Chat architecture diagram">
+          </dialog>
 
           <div class="artifact-box" style="background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
             <h4 style="color:var(--color-accent);margin-bottom:1rem;">Video Demonstration</h4>
@@ -150,6 +159,9 @@
     const navbar = document.getElementById('navbar');
     const menuToggle = document.getElementById('menu-toggle');
     const navLinks = document.getElementById('nav-links');
+    const diagramTrigger = document.getElementById('lan-diagram-trigger');
+    const diagramViewer = document.getElementById('lan-diagram-viewer');
+    const diagramClose = document.getElementById('lan-diagram-close');
 
     menuToggle.addEventListener('click', () => {
       menuToggle.classList.toggle('active');
@@ -165,6 +177,12 @@
 
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    diagramTrigger.addEventListener('click', () => diagramViewer.showModal());
+    diagramClose.addEventListener('click', () => diagramViewer.close());
+    diagramViewer.addEventListener('click', event => {
+      if (event.target === diagramViewer) diagramViewer.close();
     });
   </script>
 </body>
