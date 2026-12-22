@@ -90,17 +90,35 @@
 
           <section class="artifact-box" aria-labelledby="attack-simulations-title" style="background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
             <h3 id="attack-simulations-title" style="color:var(--color-accent);margin-bottom:1rem;">Attack Simulations</h3>
-            <h4 style="margin-bottom:0.75rem;">DoS Attack Simulation</h4>
-            <p style="margin-bottom:0.75rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">A controlled high-volume request simulation demonstrating the capstone's AWS WAF rate-based protection.</p>
-            <video controls preload="metadata" aria-label="DoS attack simulation video demonstration" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
-              <source src="Terraform Web Capstone/Attack Simulations/DOS ATTACK/DOS VIDEO DEMO.mp4" type="video/mp4">
-              Your browser does not support the video tag.
-            </video>
-            <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">How I Simulated the Attack</h4>
-            <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">For this controlled test, I entered the target URL and request count into a Python script. It sent the HTTP GET requests sequentially, displayed each response status, and counted HTTP 403 responses separately from other responses and connection errors. The test was intended to exercise the WAF on an authorized project endpoint.</p>
+            <div class="attack-simulation-grid" style="display:flex;flex-direction:column;gap:var(--spacing-md);width:100%;">
+              <article class="artifact-box" style="margin:0;padding:var(--spacing-sm);background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);">
+                <h4 style="margin-bottom:0.75rem;border:0;padding:0;">DoS Attack Simulation</h4>
+                <p style="margin-bottom:0.75rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">A controlled high-volume request simulation demonstrating the capstone's AWS WAF rate-based protection.</p>
+                <video controls preload="metadata" aria-label="DoS attack simulation video demonstration" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+                  <source src="Terraform Web Capstone/Attack Simulations/DOS ATTACK/DOS VIDEO DEMO.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <strong style="display:block;margin-top:var(--spacing-md);color:var(--color-accent);font-weight:700;">How I Simulated the Attack</strong>
+                <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">For this controlled test, I entered the target URL and request count into a Python script. It sent the HTTP GET requests sequentially, displayed each response status, and counted HTTP 403 responses separately from other responses and connection errors. The test was intended to exercise the WAF on an authorized project endpoint.</p>
 
-            <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">How the AWS WAF Rule Works</h4>
-            <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">The rate-based rule aggregates requests by source IP. When an IP exceeds the configured request limit during the evaluation window (100 requests per minute), AWS WAF blocks requests from that IP. It continuously reevaluates the rate, so blocking applies while the rate remains over the limit rather than for a separate fixed ban duration. CloudWatch metrics and sampled requests are enabled to help monitor the rule.</p>
+                <strong style="display:block;margin-top:var(--spacing-md);color:var(--color-accent);font-weight:700;">How the AWS WAF Rule Works</strong>
+                <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">The rate-based rule aggregates requests by source IP. When an IP exceeds the configured request limit during the evaluation window (100 requests per minute), AWS WAF blocks requests from that IP. It continuously reevaluates the rate, so blocking applies while the rate remains over the limit rather than for a separate fixed ban duration. CloudWatch metrics and sampled requests are enabled to help monitor the rule.</p>
+              </article>
+
+              <article class="artifact-box" style="margin:0;padding:var(--spacing-sm);background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);">
+                <h4 style="margin-bottom:0.75rem;border:0;padding:0;">Directory Traversal Simulation</h4>
+                <p style="margin-bottom:0.75rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">The <code>BlockDirectoryTraversal</code> rule uses the AWS Managed Common Rule Set and overrides <code>GenericLFI_URIPATH</code> to block directory-traversal and local-file-inclusion patterns in the request URI.</p>
+                <video controls preload="metadata" aria-label="Directory traversal attack simulation video demonstration" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+                  <source src="Terraform Web Capstone/Attack Simulations/Directory Traversal/DT DEMO.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <strong style="display:block;margin-top:var(--spacing-md);color:var(--color-accent);font-weight:700;">How I Simulated the Attack</strong>
+                <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">I entered common directory-traversal file extensions in the URL, first with the AWS WAF rule off and then with it on. With the rule off, the requests were not blocked by this rule; with it on, the matching request returned <code>403 Forbidden</code>.</p>
+
+                <strong style="display:block;margin-top:var(--spacing-md);color:var(--color-accent);font-weight:700;">How the AWS WAF Rule Works</strong>
+                <p style="margin-top:var(--spacing-sm);color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">The <code>BlockDirectoryTraversal</code> rule uses AWS WAF's managed Common Rule Set and overrides <code>GenericLFI_URIPATH</code> to block matching directory-traversal and local-file-inclusion patterns in the request URI. When the rule matches, AWS WAF blocks the request and returns <code>403 Forbidden</code>.</p>
+              </article>
+            </div>
           </section>
 
           <div class="screenshot-gallery" style="display:flex;flex-direction:column;gap:var(--spacing-md);">
@@ -263,7 +281,7 @@ Private EC2 -> NAT Gateway -> Internet Gateway -> Internet</code></pre>
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Security Design for Defense in Depth</h4>
           <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">This project was intentionally designed around defense in depth rather than relying on a single security control.</p>
           <ol style="margin:var(--spacing-sm) 0 0 1.25rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.6rem;">
-            <li><strong style="color:var(--color-text-light);">Web application protection:</strong> AWS WAF sits in front of the ALB and inspects incoming traffic. A controlled high-volume request simulation is documented in the Attack Simulations section; testing other request patterns remains planned.</li>
+            <li><strong style="color:var(--color-text-light);">Web application protection:</strong> AWS WAF sits in front of the ALB and inspects incoming traffic. Controlled DoS and directory-traversal simulations document rate-limit and request-pattern filtering in the Attack Simulations section.</li>
             <li><strong style="color:var(--color-text-light);">Network segmentation:</strong> EC2 web servers live in private subnets across multiple Availability Zones, limiting exposure while adding redundancy.</li>
             <li><strong style="color:var(--color-text-light);">No SSH exposure:</strong> Administration goes through AWS Systems Manager Session Manager instead of opening port 22.</li>
             <li><strong style="color:var(--color-text-light);">Least-privilege IAM:</strong> IAM roles and policies grant users and services only the permissions required for their job (PoLP).</li>
@@ -273,7 +291,7 @@ Private EC2 -> NAT Gateway -> Internet Gateway -> Internet</code></pre>
 
           <div class="artifact-box" style="background:var(--glass-bg);padding:1.5rem;border-radius:var(--radius-md);margin-top:var(--spacing-md);border:1px solid var(--glass-border);">
             <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Security Validation</h4>
-            <p style="margin:0;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">A controlled DoS simulation is documented in the Attack Simulations section. Further testing and review of the complete <strong style="color:var(--color-text-light);">Attack &rarr; Detection/Filtering &rarr; Logging &rarr; Investigation</strong> lifecycle remain planned.</p>
+            <p style="margin:0;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">Controlled DoS and directory-traversal simulations are documented in the Attack Simulations section, covering <strong style="color:var(--color-text-light);">Attack &rarr; Detection/Filtering &rarr; Logging &rarr; Investigation</strong> across two different WAF controls.</p>
           </div>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Availability &amp; Scaling</h4>
