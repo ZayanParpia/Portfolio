@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GNS3 Network Lab - Zayan Parpia</title>
+  <meta name="description" content="A segmented GNS3 corporate network lab using VLANs, inter-VLAN routing, DHCP, SSH, VMware VMs, and Wireshark.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="menu-toggle" id="menu-toggle"><span></span><span></span><span></span></div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="projects.html" class="nav-link active">Projects</a></li>
+        <li><a href="experience.html" class="nav-link">Experience</a></li>
+        <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <section class="section" style="padding-top:120px;padding-bottom:40px;">
+    <div class="container">
+      <div class="project-detail-header">
+        <h1 class="section-title">GNS3 Network Lab</h1>
+        <a href="projects.html#card-gns3-network" class="back-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+          Back to Projects
+        </a>
+        <div class="project-meta-top" style="margin-top:0.25rem;">
+          <p class="project-date" style="margin:0;font-style:italic;color:var(--color-text-gray);">Dec 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="project-content-wrapper">
+        <div class="project-visuals">
+          <div class="screenshot-item">
+            <div class="screenshot-meta">
+              <h4>Network Topology</h4>
+              <p>A Cisco c7200 router and Open vSwitch separate user, management, and server VLANs.</p>
+            </div>
+            <img src="GNS3 Network Lab/Diagram.png" alt="GNS3 multi-VLAN network lab topology" class="main-image">
+          </div>
+
+          <div class="screenshot-item">
+            <div class="screenshot-meta">
+              <h4>Router Interface Configuration</h4>
+              <p>Router interface addresses, methods, status, and protocol state for the VLAN segments.</p>
+            </div>
+            <img src="GNS3 Network Lab/screenshots/DHCP_CONFIG.png" alt="GNS3 router interface configuration" class="main-image zoom-img">
+          </div>
+
+          <div class="screenshot-item">
+            <div class="screenshot-meta">
+              <h4>DHCP Address Pools</h4>
+              <p>DHCP pool details, address ranges, and leases for the VLAN networks.</p>
+            </div>
+            <img src="GNS3 Network Lab/screenshots/DHCP_POOLS.png" alt="GNS3 DHCP address pools" class="main-image zoom-img">
+          </div>
+
+          <div class="screenshot-item">
+            <div class="screenshot-meta">
+              <h4>Routing Table</h4>
+              <p>Connected, local, and default routes used to move traffic between the GNS3 segments.</p>
+            </div>
+            <img src="GNS3 Network Lab/screenshots/ROUTE_TABLES.png" alt="GNS3 router routing table" class="main-image zoom-img">
+          </div>
+
+          <div class="screenshot-item">
+            <div class="screenshot-meta">
+              <h4>Open vSwitch Configuration</h4>
+              <p>Switch bridges, ports, VLAN tags, and trunk configuration used for segmentation.</p>
+            </div>
+            <img src="GNS3 Network Lab/screenshots/Swtich_Config.png" alt="GNS3 Open vSwitch configuration" class="main-image zoom-img">
+          </div>
+
+          <div class="artifact-box" style="background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
+            <h4 style="color:var(--color-accent);margin-bottom:1rem;">DHCP and VLAN Isolation</h4>
+            <video controls preload="metadata" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+              <source src="GNS3 Network Lab/videos/DHCP &amp; VLAN ISOLATION.mp4.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="artifact-box" style="margin-top:var(--spacing-sm);background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
+            <h4 style="color:var(--color-accent);margin-bottom:1rem;">Cross-VLAN Web Access</h4>
+            <video controls preload="metadata" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+              <source src="GNS3 Network Lab/videos/Vist Web Server.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="artifact-box" style="margin-top:var(--spacing-sm);background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
+            <h4 style="color:var(--color-accent);margin-bottom:1rem;">SSH Demonstration</h4>
+            <video controls preload="metadata" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+              <source src="GNS3 Network Lab/videos/SSH DEMO.mp4" type="video/mp4">
+            </video>
+          </div>
+
+          <div class="artifact-box" style="margin-top:var(--spacing-sm);background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
+            <h4 style="color:var(--color-accent);margin-bottom:1rem;">SIEM Demonstration</h4>
+            <video controls preload="metadata" style="width:100%;border-radius:var(--radius-sm);border:1px solid var(--glass-border);">
+              <source src="GNS3 Network Lab/videos/SIEM Demo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="project-info">
+          <h3>What I Built</h3>
+          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">A mini-corporate network in GNS3 with separate User, Management, and Server VLANs. I configured a Cisco c7200 router for router-on-a-stick routing and DHCP, an Open vSwitch for 802.1Q trunking and access-port segmentation, VMware endpoints, and VPCS devices for troubleshooting.</p>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Network Segments</h4>
+          <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.35rem;">
+            <li><strong style="color:var(--color-text-light);">VLAN 10 - Users:</strong> 192.168.10.0/24 with DHCP and web access to servers.</li>
+            <li><strong style="color:var(--color-text-light);">VLAN 20 - Servers:</strong> 192.168.20.0/24 for server services, with new connections denied back toward user and management segments.</li>
+            <li><strong style="color:var(--color-text-light);">VLAN 99 - Management:</strong> 192.168.99.0/24 for administrative SSH access to servers.</li>
+          </ul>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">What I Configured</h4>
+          <ol style="margin:var(--spacing-sm) 0 0 1.25rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.6rem;">
+            <li>Created VLAN subinterfaces and DHCP pools on the Cisco router.</li>
+            <li>Configured Open vSwitch access and 802.1Q trunk ports.</li>
+            <li>Restricted inter-VLAN traffic with least-privilege web and SSH policies.</li>
+            <li>Restricted SSH access to the Management VLAN and tested key-based server access.</li>
+            <li>Added a management server, Windows and Linux endpoints, and Kali tools for analysis.</li>
+          </ol>
+
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Packet Analysis</h4>
+          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">Used Wireshark and terminal tools to inspect DHCP DORA exchanges, ARP traffic, ICMP, TCP handshakes, 802.1Q VLAN tags, and differences between encrypted SSH and cleartext HTTP traffic.</p>
+
+          <div class="card-tags" style="margin-top:var(--spacing-md);">
+            <span class="tiny-tag">GNS3</span>
+            <span class="tiny-tag">Cisco IOS</span>
+            <span class="tiny-tag">Open vSwitch</span>
+            <span class="tiny-tag">VLAN</span>
+            <span class="tiny-tag">DHCP</span>
+            <span class="tiny-tag">SSH</span>
+            <span class="tiny-tag">Wireshark</span>
+            <span class="tiny-tag">Nmap</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const menuToggle = document.getElementById('menu-toggle');
+    const navLinks = document.getElementById('nav-links');
+    if (menuToggle && navLinks) {
+      menuToggle.addEventListener('click', () => {
+        menuToggle.classList.toggle('active');
+        navLinks.classList.toggle('active');
+      });
+    }
+
+    const mainImages = document.querySelectorAll('.zoom-img');
+    const modal = document.createElement('div');
+    modal.className = 'img-modal';
+    const modalImg = document.createElement('img');
+    modalImg.className = 'modal-content';
+    const closeBtn = document.createElement('span');
+    closeBtn.className = 'modal-close';
+    closeBtn.innerHTML = '&times;';
+    modal.appendChild(closeBtn);
+    modal.appendChild(modalImg);
+    document.body.appendChild(modal);
+
+    mainImages.forEach((img) => {
+      img.addEventListener('click', () => {
+        modal.style.display = 'block';
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => modal.classList.add('active'), 10);
+      });
+    });
+
+    function closeModal() {
+      modal.classList.remove('active');
+      setTimeout(() => {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+      }, 300);
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+
+</html>

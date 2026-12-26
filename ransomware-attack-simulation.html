@@ -67,28 +67,6 @@
   <section class="section" style="padding-top:0;">
     <div class="container">
 
-      <!-- Attack Vector Overview Card: First thing people see upon clicking -->
-      <div class="artifact-box" style="background:linear-gradient(135deg, rgba(0, 210, 190, 0.05), rgba(18, 22, 34, 0.85));border:1px solid rgba(0, 210, 190, 0.3);border-radius:var(--radius-md);padding:1.5rem 1.75rem;margin-bottom:2rem;box-shadow:0 8px 30px rgba(0,0,0,0.35);position:relative;overflow:hidden;">
-        <div style="position:absolute;top:0;left:0;width:4px;height:100%;background:var(--color-accent);"></div>
-        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.85rem;">
-          <div style="display:flex;align-items:center;gap:0.6rem;">
-            <span style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--color-accent);background:rgba(0,210,190,0.1);border:1px solid rgba(0,210,190,0.3);padding:3px 10px;border-radius:12px;">Attack Vector Overview</span>
-            <span style="font-size:0.8rem;color:var(--color-text-gray);font-weight:600;">Bulk File Encryption &bull; FIM Rule 500 &bull; Automated Backup Recovery</span>
-          </div>
-          <span style="font-size:0.78rem;color:var(--color-accent);font-weight:600;display:flex;align-items:center;gap:0.35rem;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-            Automated SOAR Recovery
-          </span>
-        </div>
-        <p style="color:var(--color-text-light);font-size:1.05rem;line-height:1.65;margin-bottom:1.15rem;font-weight:500;">
-          This simulation shows a simulation of a ransomware attack where a ransomware file runs that encrypts all files inside a monitored dir from the Wazuh.
-        </p>
-        <div style="display:flex;align-items:flex-start;gap:0.5rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">
-          <span style="color:var(--color-accent);font-weight:700;flex-shrink:0;">What This Taught Me:</span>
-          <span>This rule taught me about bulk encryption, python scripting, creating a ransomware malware script, ransomware detection engineering, FIM</span>
-        </div>
-      </div>
-
       <div class="project-content-wrapper fade-in">
 
         <!-- VISUALS COLUMN -->
@@ -245,7 +223,7 @@
         <div class="project-info">
           <h3>Simulation Overview</h3>
           <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">This simulation shows a simulation of a ransomware attack where a ransomware file runs that encrypts all files inside a monitored dir from the Wazuh.</p>
-          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">When one PPID generates 10 or more FIM Rule 500 file-change events within 2 seconds and then creates a recognized ransomware note in the same directory, the correlated rules trigger and notify the user to initiate the backup script.</p>
+          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">When one PPID generates 10 or more FIM Rule 500 file-change events within 2 seconds (mass encryption) and then creates a file with a common ransomware note like <code>.txt</code>, <code>.md</code>, etc., in the same directory, the correlated rules trigger and notify the user to initiate the backup script.</p>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-text-light);">Infrastructure Scope</h4>
           <div style="overflow-x:auto;margin-top:var(--spacing-sm);">
@@ -407,6 +385,12 @@
                   </ul>
                 </div>
               </div>
+            </div>
+
+            <!-- WHAT I COULD DO BETTER -->
+            <div class="artifact-box" style="background:var(--glass-bg);padding:1.5rem;border-radius:0.5rem;margin-bottom:1rem;border:1px solid var(--glass-border);">
+              <h4 style="margin-bottom:1rem;color:var(--color-text-light);font-size:1.2rem;">What I Could Do Better</h4>
+              <p style="color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">I could have made the process automated so the ransomware file is deleted and the backup is restored automatically, or reverted the VM to a previous snapshot. This would leave zero traces of the ransomware file and restore the affected system faster.</p>
             </div>
 
           </div>

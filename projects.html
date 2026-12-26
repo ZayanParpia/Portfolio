@@ -38,13 +38,6 @@
         .project-card-highlight {
             animation: highlight-project-card 2s ease-out;
         }
-        #card-ssh-attack .card-github-link,
-        #card-ransomware .card-github-link,
-        #card-linux-privesc .card-github-link,
-        #card-sqli .card-github-link {
-            color: var(--color-text-light) !important;
-        }
-
         /* ===== SIDEBAR ITEMS ===== */
         .sidebar-item {
             padding: 0.55rem 1.2rem;
@@ -320,23 +313,7 @@
                     <!-- Home Lab Category -->
                     <a href="#home-lab" class="sidebar-item sidebar-category active" onclick="scrollToCategory(event, 'home-lab', this)">Home Lab Projects</a>
                     <a href="#card-siem" class="sidebar-item sidebar-project" onclick="scrollToCategory(event, 'card-siem', this)">Home SIEM Lab</a>
-                    <a href="#card-ssh-attack" class="sidebar-item sidebar-addon" onclick="scrollToCategory(event, 'card-ssh-attack', this)">
-                        <span class="sidebar-addon-title">↳ SSH Attack Pipeline</span>
-                        <span class="sidebar-addon-pill">SIEM Vector</span>
-                    </a>
-                    <a href="#card-ransomware" class="sidebar-item sidebar-addon" onclick="scrollToCategory(event, 'card-ransomware', this)">
-                        <span class="sidebar-addon-title">↳ Ransomware Attack</span>
-                        <span class="sidebar-addon-pill">SIEM Vector</span>
-                    </a>
-                    <a href="#card-linux-privesc" class="sidebar-item sidebar-addon" onclick="scrollToCategory(event, 'card-linux-privesc', this)">
-                        <span class="sidebar-addon-title">↳ Linux PrivEsc</span>
-                        <span class="sidebar-addon-pill">SIEM Vector</span>
-                    </a>
-                    <a href="#card-sqli" class="sidebar-item sidebar-addon" onclick="scrollToCategory(event, 'card-sqli', this)">
-                        <span class="sidebar-addon-title">↳ SQL Injection PoC</span>
-                        <span class="sidebar-addon-pill">SIEM Vector</span>
-                    </a>
-                    
+                    <a href="#card-gns3-network" class="sidebar-item sidebar-project" onclick="scrollToCategory(event, 'card-gns3-network', this)">GNS3 Network Lab</a>
                     <!-- Cloud Projects Category -->
                     <a href="#cloud-projects" class="sidebar-item sidebar-category" onclick="scrollToCategory(event, 'cloud-projects', this)">Cloud Projects</a>
                     <a href="#card-terraform" class="sidebar-item sidebar-project" onclick="scrollToCategory(event, 'card-terraform', this)">Terraform Web Capstone</a>
@@ -377,22 +354,6 @@
                                 A Wazuh home lab that monitors Windows and Linux endpoints with Sysmon, Auditd, and Wazuh agents. Explore its security dashboards, custom detections, and automated responses to simulated attacks.
                             </p>
 
-                            <!-- Connected Attack Vectors Mini Bar -->
-                            <div class="siem-submodules-container">
-                                <div style="margin-bottom: 0.45rem;">
-                                    <span style="font-size: 0.72rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.05em; display: inline-flex; align-items: center; gap: 6px;">
-                                        <span class="addon-pulse-dot" style="width: 6px; height: 6px;"></span>
-                                        Linked Attack Vectors (4):
-                                    </span>
-                                </div>
-                                <div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
-                                    <span class="siem-submodule-chip" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-ssh-attack', null);" title="Jump to SSH Attack card">↳ SSH Attack</span>
-                                    <span class="siem-submodule-chip" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-ransomware', null);" title="Jump to Ransomware card">↳ Ransomware</span>
-                                    <span class="siem-submodule-chip" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-linux-privesc', null);" title="Jump to Linux Privilege Escalation card">↳ Linux PrivEsc</span>
-                                    <span class="siem-submodule-chip" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-sqli', null);" title="Jump to SQL Injection card">↳ SQL Injection</span>
-                                </div>
-                            </div>
-
                             <div class="card-tags" style="margin-top: 0.85rem;">
                                 <span class="tiny-tag">SIEM</span>
                                 <span class="tiny-tag">Wazuh</span>
@@ -411,183 +372,26 @@
                         </div>
                     </a>
 
-                    <!-- ATTACK VECTOR 1: SSH ATTACK PIPELINE -->
-                    <article class="project-card project-card-addon" id="card-ssh-attack" role="link" tabindex="0" aria-label="Open SSH Attack Pipeline Simulation" onclick="if (!event.target.closest('a, details, button, .card-parent-link, .card-github-link')) window.location.href='ssh-attack-simulation.html';" onkeydown="if (event.key === 'Enter' && !event.target.closest('a, details, button, .card-parent-link, .card-github-link')) window.location.href='ssh-attack-simulation.html';">
+                    <!-- GNS3 NETWORK LAB -->
+                    <a href="gns3-network-lab.html" class="project-card" id="card-gns3-network">
                         <div class="card-image-wrapper">
-                            <div class="addon-badge-overlay">
-                                <span class="addon-pulse-dot"></span>
-                                SIEM Attack Vector
-                            </div>
-                            <img src="SIEM Project V1/attack-simulations/SSH Attack/SOAR RESPONSE DIAGRAM.png" alt="SSH Attack Pipeline Simulation Diagram">
+                            <img src="GNS3 Network Lab/Diagram.png" alt="GNS3 multi-VLAN network lab diagram">
                         </div>
                         <div class="card-content">
-                            <h3 class="card-title">
-                                SSH Attack Pipeline Simulation
-                            </h3>
-                            <div class="card-parent-link" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-siem', null);" title="Jump to parent project: Home SIEM Lab">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
-                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                </svg>
-                                <span>Part of <strong>Home SIEM Lab</strong></span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11" style="opacity: 0.7; margin-left: 2px;">
-                                    <polyline points="9 18 15 12 9 6"></polyline>
-                                </svg>
-                            </div>
-                            <p class="card-date">July 27, 2026</p>
+                            <h3 class="card-title">GNS3 Network Lab</h3>
+                            <p class="card-date">Dec 2026</p>
                             <p class="card-description">
-                                Simulates an SSH brute-force attack from Kali Linux with Hydra against an Ubuntu endpoint. Correlated detections trigger automated containment and SSH key cleanup.
+                                A segmented GNS3 network with VLAN routing, DHCP, outbound-only access policies, SSH restrictions, VMware endpoints, and packet analysis.
                             </p>
                             <div class="card-tags">
-                                <span class="tiny-tag tiny-tag-addon">SIEM Lab Vector</span>
-                                <span class="tiny-tag">Wazuh SIEM</span>
-                                <span class="tiny-tag">SSH / Hydra</span>
-                                <span class="tiny-tag">SOAR</span>
-                                <span class="tiny-tag">FIM</span>
-                                <span class="tiny-tag">T1110</span>
-                            </div>
-                            <a class="card-action" href="ssh-attack-simulation.html">
-                                View Simulation
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- ATTACK VECTOR 2: RANSOMWARE ATTACK SIMULATION -->
-                    <article class="project-card project-card-addon" id="card-ransomware" role="link" tabindex="0" aria-label="Open Ransomware Attack Simulation" onclick="if (!event.target.closest('a, details, button, .card-parent-link, .card-github-link')) window.location.href='ransomware-attack-simulation.html';" onkeydown="if (event.key === 'Enter' && !event.target.closest('a, details, button, .card-parent-link, .card-github-link')) window.location.href='ransomware-attack-simulation.html';">
-                        <div class="card-image-wrapper">
-                            <div class="addon-badge-overlay">
-                                <span class="addon-pulse-dot"></span>
-                                SIEM Attack Vector
-                            </div>
-                            <img src="SIEM Project V1/attack-simulations/Ransomware Attack/Diagram.png" alt="Ransomware Attack Simulation Diagram">
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                Ransomware Attack Simulation
-                            </h3>
-                            <div class="card-parent-link" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-siem', null);" title="Jump to parent project: Home SIEM Lab">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
-                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                </svg>
-                                <span>Part of <strong>Home SIEM Lab</strong></span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11" style="opacity: 0.7; margin-left: 2px;">
-                                    <polyline points="9 18 15 12 9 6"></polyline>
-                                </svg>
-                            </div>
-                            <p class="card-date">September 18, 2026</p>
-                            <p class="card-description">
-                                Runs a controlled ransomware simulation against files in a Wazuh-monitored directory. A custom rule correlates bulk file changes with a ransom note and prompts backup recovery.
-                            </p>
-                            <div class="card-tags">
-                                <span class="tiny-tag tiny-tag-addon">SIEM Lab Vector</span>
-                                <span class="tiny-tag">Wazuh SIEM</span>
-                                <span class="tiny-tag">Ransomware</span>
-                                <span class="tiny-tag">AES-GCM</span>
-                                <span class="tiny-tag">FIM</span>
-                                <span class="tiny-tag">T1486</span>
-                            </div>
-                            <a class="card-action" href="ransomware-attack-simulation.html">
-                                View Simulation
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </a>
-                        </div>
-                    </article>
-
-                    <!-- ATTACK VECTOR 3: LINUX PRIVILEGE ESCALATION -->
-                    <a href="linux-privilege-escalation.html" class="project-card project-card-addon" id="card-linux-privesc">
-                        <div class="card-image-wrapper">
-                            <div class="addon-badge-overlay">
-                                <span class="addon-pulse-dot"></span>
-                                SIEM Attack Vector
-                            </div>
-                            <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Attack Simulation 1.png" alt="Linux Privilege Escalation Simulation Diagram">
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                Linux Privilege Escalation Detection
-                            </h3>
-                            <div class="card-parent-link" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-siem', null);" title="Jump to parent project: Home SIEM Lab">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
-                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                </svg>
-                                <span>Part of <strong>Home SIEM Lab</strong></span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11" style="opacity: 0.7; margin-left: 2px;">
-                                    <polyline points="9 18 15 12 9 6"></polyline>
-                                </svg>
-                            </div>
-                            <p class="card-date">June 29, 2026</p>
-                            <p class="card-description">
-                                Tests Linux privilege escalation through sudo, sudoers, and SUID attack scenarios. Auditd, Sysmon, Wazuh rules, and FIM help detect suspicious activity and unauthorized privilege changes.
-                            </p>
-                            <div class="card-tags">
-                                <span class="tiny-tag tiny-tag-addon">SIEM Lab Vector</span>
-                                <span class="tiny-tag">Wazuh SIEM</span>
-                                <span class="tiny-tag">Privilege Escalation</span>
-                                <span class="tiny-tag">Auditd</span>
-                                <span class="tiny-tag">Sysmon</span>
-                                <span class="tiny-tag">FIM</span>
+                                <span class="tiny-tag">GNS3</span>
+                                <span class="tiny-tag">Cisco</span>
+                                <span class="tiny-tag">VLANs</span>
+                                <span class="tiny-tag">Wireshark</span>
                             </div>
                             <div class="card-action">
-                                View Simulation
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
-                                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                                    <polyline points="12 5 19 12 12 19"></polyline>
-                                </svg>
-                            </div>
-                        </div>
-                    </a>
-
-                    <!-- ATTACK VECTOR 4: SQL INJECTION PROOF OF CONCEPT -->
-                    <a href="sql-injection-simulation.html" class="project-card project-card-addon" id="card-sqli">
-                        <div class="card-image-wrapper">
-                            <div class="addon-badge-overlay">
-                                <span class="addon-pulse-dot"></span>
-                                SIEM Attack Vector
-                            </div>
-                            <img src="SIEM Project V1/attack-simulations/SQL Injection/Diagram.png" alt="SQL Injection Proof of Concept Diagram">
-                        </div>
-                        <div class="card-content">
-                            <h3 class="card-title">
-                                SQL Injection Proof of Concept
-                            </h3>
-                            <div class="card-parent-link" onclick="event.preventDefault(); event.stopPropagation(); scrollToCategory(event, 'card-siem', null);" title="Jump to parent project: Home SIEM Lab">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
-                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                                </svg>
-                                <span>Part of <strong>Home SIEM Lab</strong></span>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="11" height="11" style="opacity: 0.7; margin-left: 2px;">
-                                    <polyline points="9 18 15 12 9 6"></polyline>
-                                </svg>
-                            </div>
-                            <p class="card-date">July 30, 2026</p>
-                            <p class="card-description">
-                                Runs OWASP Juice Shop behind an Apache reverse proxy and sends web logs to Wazuh. Custom decoders and rules detect SQL injection attempts such as authentication bypasses and UNION queries.
-                            </p>
-                            <div class="card-tags">
-                                <span class="tiny-tag tiny-tag-addon">SIEM Lab Vector</span>
-                                <span class="tiny-tag">Wazuh SIEM</span>
-                                <span class="tiny-tag">SQL Injection</span>
-                                <span class="tiny-tag">Juice Shop</span>
-                                <span class="tiny-tag">Apache Proxy</span>
-                                <span class="tiny-tag">T1190</span>
-                            </div>
-                            <div class="card-action">
-                                View Simulation
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                                    stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                                View Project
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
                                     <line x1="5" y1="12" x2="19" y2="12"></line>
                                     <polyline points="12 5 19 12 12 19"></polyline>
                                 </svg>
