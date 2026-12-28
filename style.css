@@ -2250,15 +2250,15 @@ ul.skill-proof-content {
 .img-modal .modal-content {
   margin: auto;
   display: block;
-  width: 90%;
-  max-width: 1200px;
+  width: auto;
+  max-width: 90vw;
   position: relative;
   top: 50%;
   transform: translateY(-50%) scale(0.95);
   transition: transform 0.3s ease;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
   object-fit: contain;
   max-height: 90vh;
 }
