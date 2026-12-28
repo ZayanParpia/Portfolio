@@ -29,14 +29,21 @@
     <div class="container">
       <div class="project-detail-header">
         <h1 class="section-title">GNS3 Network Lab</h1>
-        <a href="projects.html#card-gns3-network" class="back-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
-            <polyline points="15 18 9 12 15 6"></polyline>
-          </svg>
-          Back to Projects
-        </a>
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <a href="projects.html#card-gns3-network" class="back-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            Back to Projects
+          </a>
+          <a href="https://github.com/ZayanParpia/GNS3-Corporate-Network-Simulation?tab=readme-ov-file" target="_blank" rel="noopener noreferrer" class="github-link" title="View GNS3 Network Lab on GitHub" aria-label="View GNS3 Network Lab on GitHub" style="color:var(--color-text-light);display:inline-flex;align-items:center;">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32" aria-hidden="true">
+              <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+            </svg>
+          </a>
+        </div>
         <div class="project-meta-top" style="margin-top:0.25rem;">
-          <p class="project-date" style="margin:0;font-style:italic;color:var(--color-text-gray);">Dec 2026</p>
+          <p class="project-date" style="margin:0;font-style:italic;color:var(--color-text-gray);">Dec 27, 2026</p>
         </div>
       </div>
     </div>
@@ -137,6 +144,26 @@
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Packet Analysis</h4>
           <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">Used Wireshark and terminal tools to inspect DHCP DORA exchanges, ARP traffic, ICMP, TCP handshakes, 802.1Q VLAN tags, and differences between encrypted SSH and cleartext HTTP traffic.</p>
+
+          <div style="margin-top:var(--spacing-md);">
+            <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Troubleshooting</h4>
+            <ul style="list-style:disc;margin:0 0 0 1.25rem;color:var(--color-text-gray);font-size:0.92rem;line-height:1.55;display:flex;flex-direction:column;gap:0.65rem;">
+              <li><strong style="color:var(--color-text-light);">DHCP by VLAN:</strong> Devices in separate VLANs were initially receiving leases from the wrong range. Configuring 802.1Q subinterfaces and separate DHCP pools ensured each VLAN received its own subnet.</li>
+              <li><strong style="color:var(--color-text-light);">OPNsense virtualization:</strong> Weeks of firewall configuration and graphical VM access were slowed heavily by performance issues, so I replaced OPNsense with router ACL-based traffic restrictions.</li>
+              <li><strong style="color:var(--color-text-light);">Ubuntu connectivity:</strong> Ubuntu could receive a valid DHCP address without internet access. Adding the correct router routes confirmed that addressing and routing are separate connectivity requirements.</li>
+              <li><strong style="color:var(--color-text-light);">Implementation trade-offs:</strong> GNS3 stability and VM performance made further firewall troubleshooting inefficient, so I focused on VLAN segmentation, routing, DHCP, and practical traffic controls.</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:var(--spacing-md);">
+            <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">What I Learned</h4>
+            <ul style="list-style:disc;margin:0 0 0 1.25rem;color:var(--color-text-gray);font-size:0.92rem;line-height:1.55;display:flex;flex-direction:column;gap:0.65rem;">
+              <li><strong style="color:var(--color-text-light);">Networking:</strong> 802.1Q tagging, VLAN segmentation, router-on-a-stick routing, DHCP, switching, trunk ports, ARP, and network isolation.</li>
+              <li><strong style="color:var(--color-text-light);">Infrastructure:</strong> GNS3, Cisco C7200 configuration, Open vSwitch, VMware networking, and Linux/Windows VM administration.</li>
+              <li><strong style="color:var(--color-text-light);">Security and analysis:</strong> Least-privilege traffic policies, SSH restrictions, Wireshark packet inspection, and TCP/HTTP/SSH behavior.</li>
+              <li><strong style="color:var(--color-text-light);">Problem-solving:</strong> Patience and persistence, recognizing when to revise an approach, isolating variables, and using documentation or technical research instead of memorizing every command.</li>
+            </ul>
+          </div>
 
           <div class="card-tags" style="margin-top:var(--spacing-md);">
             <span class="tiny-tag">GNS3</span>
