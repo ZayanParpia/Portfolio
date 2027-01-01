@@ -9,7 +9,7 @@
   <meta name="author" content="Zayan Parpia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2-family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     h1,
@@ -68,7 +68,6 @@
           <div class="screenshot-item">
             <div class="screenshot-meta">
               <h4>Multi-AZ AWS Architecture</h4>
-              <p>Public traffic passes through AWS WAF and an Application Load Balancer before reaching web servers in private EC2 subnets. NAT supports controlled outbound access, while monitoring, encryption, and SSM provide operational and security controls.</p>
             </div>
             <button class="terraform-diagram-trigger" id="terraform-diagram-trigger" type="button" aria-label="Open architecture diagram full screen">
               <img src="Terraform Web Capstone/Diagram.png" alt="AWS architecture: WAF and Application Load Balancer routing to private multi-AZ EC2 instances" class="main-image">
@@ -89,7 +88,7 @@
           </div>
 
           <section class="artifact-box" aria-labelledby="attack-simulations-title" style="background:var(--color-bg-card);padding:var(--spacing-sm);border-radius:var(--radius-md);border:1px solid var(--glass-border);">
-            <h3 id="attack-simulations-title" style="color:var(--color-accent);margin-bottom:1rem;">Attack Simulations</h3>
+            <h3 id="attack-simulations-title" class="terraform-section-heading">Attack Simulations</h3>
             <div class="attack-simulation-grid" style="display:flex;flex-direction:column;gap:var(--spacing-md);width:100%;">
               <article class="artifact-box" style="margin:0;padding:var(--spacing-sm);background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:var(--radius-md);">
                 <h4 style="margin-bottom:0.75rem;border:0;padding:0;">DoS Attack Simulation</h4>
@@ -289,20 +288,15 @@ Private EC2 -> NAT Gateway -> Internet Gateway -> Internet</code></pre>
             <li><strong style="color:var(--color-text-light);">Network visibility:</strong> VPC Flow Logs provide visibility into network communication and evidence for troubleshooting and security investigation.</li>
           </ol>
 
-          <div class="artifact-box" style="background:var(--glass-bg);padding:1.5rem;border-radius:var(--radius-md);margin-top:var(--spacing-md);border:1px solid var(--glass-border);">
-            <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Security Validation</h4>
-            <p style="margin:0;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">Controlled DoS and directory-traversal simulations are documented in the Attack Simulations section, covering <strong style="color:var(--color-text-light);">Attack &rarr; Detection/Filtering &rarr; Logging &rarr; Investigation</strong> across two different WAF controls.</p>
-          </div>
-
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Availability &amp; Scaling</h4>
-          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">The architecture spans multiple Availability Zones so the application doesn't depend on a single EC2 instance, subnet, or AZ. Auto Scaling adjusts EC2 capacity based on workload, and mock CPU-usage testing was used to demonstrate how increased resource utilization triggers scaling behavior &mdash; hands-on experience with the chain from Availability Zones to redundancy, load balancing, and Auto Scaling.</p>
+          <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">The architecture spans multiple Availability Zones so the application doesn't depend on a single EC2 instance, subnet, or AZ. Auto Scaling adjusts EC2 capacity based on workload, and mock CPU-usage testing was used to demonstrate how increased resource utilization triggers scaling behavior - hands-on experience with the chain from Availability Zones to redundancy, load balancing, and Auto Scaling.</p>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Monitoring &amp; Logging</h4>
           <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">The environment was designed so security and operational events can be observed rather than assuming infrastructure "just works":</p>
           <ul style="list-style:disc;margin:var(--spacing-sm) 0 0 1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.4rem;">
-            <li><strong style="color:var(--color-text-light);">VPC Flow Logs</strong> &mdash; network visibility and traffic investigation.</li>
-            <li><strong style="color:var(--color-text-light);">CloudWatch</strong> &mdash; EC2 CPU utilization, resource behavior, alarms, and operational visibility.</li>
-            <li><strong style="color:var(--color-text-light);">S3</strong> &mdash; durable destination for stored logs and data.</li>
+            <li><strong style="color:var(--color-text-light);">VPC Flow Logs</strong> - network visibility and traffic investigation.</li>
+            <li><strong style="color:var(--color-text-light);">CloudWatch</strong> - EC2 CPU utilization, resource behavior, alarms, and operational visibility.</li>
+            <li><strong style="color:var(--color-text-light);">S3</strong> - durable destination for stored logs and data.</li>
           </ul>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Deployment &amp; Application Delivery</h4>
@@ -311,37 +305,33 @@ Private EC2 -> NAT Gateway -> Internet Gateway -> Internet</code></pre>
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">What I Learned</h4>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-sm);margin-top:var(--spacing-sm);">
             <div>
-              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">&#9729;&#65039; AWS / Cloud Engineering</p>
+              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">AWS / Cloud Engineering</p>
               <p style="margin:0;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">VPC design, public vs. private subnets, Availability Zones, multi-AZ redundancy, Internet/NAT Gateways, ALBs, EC2, Auto Scaling, S3, SSM Session Manager.</p>
             </div>
             <div>
-              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">&#128274; Cloud Security</p>
+              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">Cloud Security</p>
               <p style="margin:0;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">AWS WAF, Security Groups, Network ACLs, IAM roles/policies, PoLP, private networking, eliminating SSH exposure, KMS encryption, S3 Block Public Access, security testing methodology.</p>
             </div>
             <div>
-              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">&#127959;&#65039; Infrastructure as Code</p>
+              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">Infrastructure as Code</p>
               <p style="margin:0;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Terraform templating, variables, outputs, locals, resource relationships and dependencies, plan/apply/validate/fmt, reproducible deployments.</p>
             </div>
             <div>
-              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">&#128202; Monitoring / Operations</p>
+              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">Monitoring / Operations</p>
               <p style="margin:0;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">VPC Flow Logs, CloudWatch, log collection, metrics, CPU monitoring, Auto Scaling behavior, mock workload generation, investigating infrastructure behavior.</p>
             </div>
             <div>
-              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">&#128039; Linux</p>
+              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">Linux</p>
               <p style="margin:0;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Server administration, networking, services, permissions, application deployment, troubleshooting, remote management through SSM.</p>
             </div>
             <div>
-              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">&#128640; DevOps / Engineering</p>
+              <p style="margin:0 0 0.3rem;color:var(--color-text-light);font-weight:600;">DevOps / Engineering</p>
               <p style="margin:0;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Docker, CI/CD, GitHub workflows, documentation, architecture diagrams, reading AWS/Terraform docs, designing infrastructure before deployment.</p>
             </div>
           </div>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Project Outcomes</h4>
           <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">This work brought together AWS network design, Linux administration, IAM and encryption, Terraform resource dependencies, monitoring, containerization, and automation. The focus was not only deploying services, but understanding how their security and availability controls work together across the infrastructure lifecycle: <strong style="color:var(--color-text-light);">design &rarr; deploy &rarr; secure &rarr; monitor &rarr; automate &rarr; test &rarr; document.</strong></p>
-
-          <div class="artifact-box" style="background:var(--glass-bg);padding:1.25rem 1.5rem;border-radius:var(--radius-md);margin-top:var(--spacing-md);border:1px solid var(--glass-border);">
-            <p style="margin:0;color:var(--color-text-gray);font-size:0.85rem;line-height:1.6;"><strong style="color:var(--color-text-light);">Certification update:</strong> Officially earned: CompTIA Security+.</p>
-          </div>
 
           <div class="card-tags" style="margin-top:var(--spacing-md);">
             <span class="tiny-tag">Terraform</span>
@@ -447,6 +437,7 @@ Private EC2 -> NAT Gateway -> Internet Gateway -> Internet</code></pre>
       if (event.target === screenshotViewer) screenshotViewer.close();
     });
   </script>
+  <script src="image-viewer.js"></script>
 </body>
 
 </html>

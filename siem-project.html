@@ -4,13 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Home SIEM Lab - Zayan Parpia</title>
+  <title>SOC SIEM LAB - Zayan Parpia</title>
   <meta name="description"
     content="A hands-on cybersecurity home lab focused on Security Information and Event Management (SIEM), endpoint monitoring, log analysis, and SOC analyst workflows.">
   <meta name="author" content="Zayan Parpia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2-family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
     /* ===== PHASE SELECTOR ===== */
@@ -287,7 +287,7 @@
   <section class="section" style="padding-top:120px;padding-bottom:40px;">
     <div class="container">
       <div class="project-detail-header">
-        <h1 class="section-title">Home SIEM Lab</h1>
+        <h1 class="section-title">SOC SIEM LAB</h1>
         <a href="projects.html" class="back-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round" style="width:20px;height:20px;">
@@ -601,23 +601,6 @@
                   </ul>
                 </div>
 
-                <!-- Professional Development -->
-                <div>
-                  <h5 style="color:var(--color-accent);font-size:1.05rem;margin-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:0.25rem;">Professional Development</h5>
-                  <ul style="list-style:disc;margin-left:1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.5rem;">
-                    <li><strong>System Compatibility Awareness:</strong> Ensured software version compatibility prior to deployment to avoid integration issues.</li>
-                    <li><strong>Clear Technical Communication:</strong> Improved clarity when describing system architectures and troubleshooting scenarios, including precise prompting with AI tools.</li>
-                  </ul>
-                </div>
-
-                <!-- Soft Skills -->
-                <div>
-                  <h5 style="color:var(--color-accent);font-size:1.05rem;margin-bottom:0.5rem;border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:0.25rem;">Soft Skills</h5>
-                  <ul style="list-style:disc;margin-left:1.5rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;">
-                    <li><strong>Patience and Persistence:</strong> Developed methodical step-by-step troubleshooting techniques instead of rushing configurations in complex security environments.</li>
-                  </ul>
-                </div>
-
               </div>
             </div>
 
@@ -857,67 +840,6 @@
 
       <!-- ===== PHASE 3: ATTACK SIMULATIONS CONTENT ===== -->
 
-      <!-- ====== FULLSCREEN DUAL-VIDEO OVERLAY ====== -->
-      <div id="video-demo-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#060810;z-index:99999;flex-direction:column;align-items:stretch;">
-
-        <!-- Top bar: title + close -->
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:44px;flex-shrink:0;background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);">
-          <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.55);text-transform:uppercase;">⬛ Dual-Stream Demo — Linux Privilege Escalation Detection</span>
-          <button onclick="closeVideoDemo()" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:1.1rem;font-weight:700;width:34px;height:34px;border-radius:50%;cursor:pointer;line-height:1;transition:background 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(255,60,60,0.6)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">✕</button>
-        </div>
-
-        <!-- Video Stack (fills remaining space above control bar) -->
-        <div style="display:flex;flex-direction:column;flex:1;min-height:0;">
-
-          <!-- Top pane: Attacker Console -->
-          <div style="flex:1;min-height:0;position:relative;">
-            <div style="position:absolute;top:0;left:0;right:0;height:22px;background:rgba(220,53,69,0.75);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;color:#fff;text-transform:uppercase;z-index:2;">🔴&nbsp; Attacker Console</div>
-            <video id="video-attacker" muted style="width:100%;height:100%;object-fit:contain;background:#000;display:block;padding-top:22px;box-sizing:border-box;">
-              <source src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Video Demo/Linux Password guessing.mp4" type="video/mp4">
-            </video>
-          </div>
-
-          <!-- Divider -->
-          <div style="height:3px;background:linear-gradient(90deg,rgba(220,53,69,0.6),rgba(0,112,243,0.6));flex-shrink:0;"></div>
-
-          <!-- Bottom pane: Wazuh SIEM -->
-          <div style="flex:1;min-height:0;position:relative;">
-            <div style="position:absolute;top:0;left:0;right:0;height:22px;background:rgba(0,112,243,0.75);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;color:#fff;text-transform:uppercase;z-index:2;">🔵&nbsp; Wazuh SIEM Dashboard</div>
-            <video id="video-wazuh" muted style="width:100%;height:100%;object-fit:contain;background:#060a14;display:block;padding-top:22px;box-sizing:border-box;">
-              <source src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Video Demo/Wazuh Dashboard Password Guessing.mp4" type="video/mp4">
-            </video>
-          </div>
-
-        </div>
-
-        <!-- Shared Control Bar -->
-        <div id="video-ctrl-bar" style="flex-shrink:0;background:rgba(10,12,20,0.97);border-top:1px solid rgba(255,255,255,0.1);padding:10px 18px;display:flex;flex-direction:column;gap:8px;">
-          <!-- Seek row -->
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span id="vd-current" style="font-size:0.72rem;color:rgba(255,255,255,0.5);min-width:38px;font-variant-numeric:tabular-nums;">0:00</span>
-            <input id="vd-seek" type="range" min="0" max="100" value="0" step="0.1"
-              style="flex:1;accent-color:var(--color-accent);height:4px;cursor:pointer;"
-              oninput="videoDemoSeek(this.value)"
-            >
-            <span id="vd-duration" style="font-size:0.72rem;color:rgba(255,255,255,0.5);min-width:38px;text-align:right;font-variant-numeric:tabular-nums;">0:00</span>
-          </div>
-          <!-- Buttons row -->
-          <div style="display:flex;align-items:center;gap:14px;">
-            <button id="vd-playpause" onclick="videoDemoTogglePlay()" style="background:var(--color-accent);border:none;color:#000;font-size:0.8rem;font-weight:800;padding:6px 18px;border-radius:20px;cursor:pointer;letter-spacing:0.05em;transition:opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">▶ PLAY</button>
-            <button onclick="videoDemoRestart()" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:0.75rem;padding:5px 14px;border-radius:20px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.13)'" onmouseout="this.style.background='rgba(255,255,255,0.07)'">↺ Restart</button>
-            <!-- Speed -->
-            <select id="vd-speed" onchange="videoDemoSpeed(this.value)" style="background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.7);font-size:0.75rem;padding:4px 8px;border-radius:20px;cursor:pointer;">
-              <option value="0.5">0.5×</option>
-              <option value="1" selected>1×</option>
-              <option value="1.5">1.5×</option>
-              <option value="2">2×</option>
-            </select>
-            <span style="margin-left:auto;font-size:0.68rem;color:rgba(255,255,255,0.3);">Both streams play in sync &nbsp;·&nbsp; Press <kbd style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:3px;">ESC</kbd> to close</span>
-          </div>
-        </div>
-
-      </div>
-
       <div id="phase-3-section" class="phase-section hidden">
 
         <!-- ===== ATTACK SIMULATIONS HEADER ===== -->
@@ -1067,12 +989,11 @@
                   <h4>Simulation Architecture &amp; Attack Flow</h4>
                   <p>Network topology showing the Ubuntu target endpoint (Endpoint II) monitored by Wazuh Manager, Sysmon, and Auditd with escalation paths simulated directly on the host.</p>
                 </div>
-                <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Attack Simulation 1.png" alt="Linux Privilege Escalation Simulation Diagram" class="main-image zoom-img">
               </div>
 
               <div style="margin-top:2rem;">
                 <h4 style="color:var(--color-accent);margin-bottom:1rem;">Telemetry &amp; Alert Evidence</h4>
-                <p style="margin-bottom:1.5rem;font-size:0.95rem;color:var(--color-text-gray);">Visual evidence of each attack phase — endpoint status, terminal execution, and corresponding Wazuh rule triggers.</p>
+                <p style="margin-bottom:1.5rem;font-size:0.95rem;color:var(--color-text-gray);">Visual evidence of each attack phase - endpoint status, terminal execution, and corresponding Wazuh rule triggers.</p>
                 <div class="screenshot-gallery" style="display:flex;flex-direction:column;gap:var(--spacing-md);">
 
                   <div class="screenshot-item">
@@ -1086,27 +1007,27 @@
                   </div>
 
                   <div class="screenshot-item">
-                    <div class="screenshot-meta"><h4>Wazuh Rule 5557 — Failed Authentication Alert</h4><p>Wazuh parses the auth log and fires rule 5557 (Level 5) per failed <code>sudo</code>. Custom rule 100002 aggregates 3 failures within 5 minutes into a high-severity brute-force alert.</p></div>
+                    <div class="screenshot-meta"><h4>Wazuh Rule 5557 - Failed Authentication Alert</h4><p>Wazuh parses the auth log and fires rule 5557 (Level 5) per failed <code>sudo</code>. Custom rule 100002 aggregates 3 failures within 5 minutes into a high-severity brute-force alert.</p></div>
                     <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/Rule 5557.png" alt="Wazuh Rule 5557" class="main-image zoom-img">
                   </div>
 
                   <div class="screenshot-item">
-                    <div class="screenshot-meta"><h4>Wazuh Rule 5403 — Successful Sudo Session (Phase 2)</h4><p>Alert triggered when valid credentials are used for elevation. Wazuh logs the session, command, and user context.</p></div>
+                    <div class="screenshot-meta"><h4>Wazuh Rule 5403 - Successful Sudo Session (Phase 2)</h4><p>Alert triggered when valid credentials are used for elevation. Wazuh logs the session, command, and user context.</p></div>
                     <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/Rule 5403.png" alt="Wazuh Rule 5403" class="main-image zoom-img">
                   </div>
 
                   <div class="screenshot-item">
-                    <div class="screenshot-meta"><h4>Wazuh FIM Alert — Sudoers File Modified (Phase 3)</h4><p>FIM detects an edit to <code>/etc/sudoers</code>, generating an immediate alert with file hash and modification timestamp.</p></div>
+                    <div class="screenshot-meta"><h4>Wazuh FIM Alert - Sudoers File Modified (Phase 3)</h4><p>FIM detects an edit to <code>/etc/sudoers</code>, generating an immediate alert with file hash and modification timestamp.</p></div>
                     <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/sudoers file edit.png" alt="Sudoers FIM Alert" class="main-image zoom-img">
                   </div>
 
                   <div class="screenshot-item">
-                    <div class="screenshot-meta"><h4>Wazuh Alert — User Added to Sudo Group (Phase 4)</h4><p>Auditd syscall log captures the <code>usermod</code> call adding a test account to the <code>sudo</code> group, confirming persistent privileged access.</p></div>
+                    <div class="screenshot-meta"><h4>Wazuh Alert - User Added to Sudo Group (Phase 4)</h4><p>Auditd syscall log captures the <code>usermod</code> call adding a test account to the <code>sudo</code> group, confirming persistent privileged access.</p></div>
                     <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/User Group MOD.png" alt="User Group MOD Alert" class="main-image zoom-img">
                   </div>
 
                   <div class="screenshot-item">
-                    <div class="screenshot-meta"><h4>Wazuh Rule 510 — Host Security Assessment</h4><p>System integrity audit alert summarising host-level configuration checks during the simulation window.</p></div>
+                    <div class="screenshot-meta"><h4>Wazuh Rule 510 - Host Security Assessment</h4><p>System integrity audit alert summarising host-level configuration checks during the simulation window.</p></div>
                     <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/Wazuh 510 Triggerd.png" alt="Wazuh Rule 510" class="main-image zoom-img">
                   </div>
 
@@ -1153,14 +1074,14 @@
                     </summary>
                     <div style="margin-top:1rem;padding-left:1.5rem;border-left:2px solid var(--color-accent);">
                       <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;color:var(--color-text-gray);font-size:0.95rem;">
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Define attack scope and map to MITRE ATT&amp;CK</li>
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Verify Endpoint II is online and monitored in Wazuh</li>
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 1: Simulate failed sudo brute-force</li>
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 1: Deploy custom correlation rule 100002</li>
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 2: Simulate successful sudo escalation to root</li>
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 3: Modify /etc/sudoers and capture FIM alert</li>
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 4: Add user to sudo group, track via Auditd</li>
-                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Generate simulation topology architecture diagram</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Define attack scope and map to MITRE ATT&amp;CK</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Verify Endpoint II is online and monitored in Wazuh</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 1: Simulate failed sudo brute-force</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 1: Deploy custom correlation rule 100002</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 2: Simulate successful sudo escalation to root</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 3: Modify /etc/sudoers and capture FIM alert</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 4: Add user to sudo group, track via Auditd</li>
+                        <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Generate simulation topology architecture diagram</li>
                         <li style="display:flex;align-items:center;gap:0.85rem;"><span style="color:var(--color-secondary);font-weight:bold;">&#8594;</span> Phase 5: SUID binary detection (In Progress)</li>
                         <li style="display:flex;align-items:center;gap:0.85rem;"><span style="color:var(--color-secondary);font-weight:bold;">&#8594;</span> Phase 6: chmod/chown abuse detection (In Progress)</li>
                       </ul>
@@ -1235,40 +1156,6 @@
     const nb = document.getElementById('navbar');
     window.addEventListener('scroll', () => { nb.classList.toggle('scrolled', window.scrollY > 50); });
 
-    // Improved Zoom Image Overlay with correct class resetting
-    document.querySelectorAll('.zoom-img').forEach(img => { 
-      img.addEventListener('click', function () { 
-        this.classList.add('zoomed'); 
-        
-        const ov = document.createElement('div'); 
-        ov.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(10,12,16,0.92);backdrop-filter:blur(10px);z-index:9999;display:flex;align-items:center;justify-content:center;cursor:zoom-out;opacity:0;transition:opacity 0.25s ease;'; 
-        
-        const ic = document.createElement('img'); 
-        ic.src = this.src; 
-        ic.style.cssText = 'max-width:92%;max-height:92%;border-radius:var(--radius-md);box-shadow:0 10px 40px rgba(0,0,0,0.6);border:1px solid var(--glass-border);transform:scale(0.95);transition:transform 0.25s ease;'; 
-        
-        ov.appendChild(ic); 
-        document.body.appendChild(ov); 
-        
-        // Trigger smooth transition
-        setTimeout(() => {
-          ov.style.opacity = '1';
-          ic.style.transform = 'scale(1)';
-        }, 10);
-        
-        ov.onclick = () => { 
-          ov.style.opacity = '0';
-          ic.style.transform = 'scale(0.95)';
-          setTimeout(() => {
-            if (document.body.contains(ov)) {
-              document.body.removeChild(ov); 
-            }
-            img.classList.remove('zoomed'); 
-          }, 250);
-        }; 
-      }); 
-    });
-
     const mt = document.getElementById('menu-toggle'), nl = document.getElementById('nav-links');
     mt.addEventListener('click', () => { nl.classList.toggle('active'); mt.classList.toggle('active'); });
 
@@ -1339,94 +1226,6 @@
       setTimeout(reveal, 100);
     }
 
-    // ===== VIDEO DEMO OVERLAY CONTROLS =====
-    function openVideoDemo() {
-      const overlay = document.getElementById('video-demo-overlay');
-      const vA = document.getElementById('video-attacker');
-      const vW = document.getElementById('video-wazuh');
-      overlay.style.display = 'flex';
-      document.body.style.overflow = 'hidden';
-      vA.currentTime = 0;
-      vW.currentTime = 0;
-      vA.play().catch(() => {});
-      vW.play().catch(() => {});
-      updatePlayPauseBtn();
-      // set duration once metadata loaded
-      vA.addEventListener('loadedmetadata', updateDuration, { once: true });
-      if (vA.readyState >= 1) updateDuration();
-    }
-
-    function closeVideoDemo() {
-      const overlay = document.getElementById('video-demo-overlay');
-      const vA = document.getElementById('video-attacker');
-      const vW = document.getElementById('video-wazuh');
-      vA.pause();
-      vW.pause();
-      overlay.style.display = 'none';
-      document.body.style.overflow = '';
-    }
-
-    function videoDemoTogglePlay() {
-      const vA = document.getElementById('video-attacker');
-      const vW = document.getElementById('video-wazuh');
-      if (vA.paused) {
-        vA.play().catch(() => {});
-        vW.play().catch(() => {});
-      } else {
-        vA.pause();
-        vW.pause();
-      }
-      updatePlayPauseBtn();
-    }
-
-    function videoDemoRestart() {
-      const vA = document.getElementById('video-attacker');
-      const vW = document.getElementById('video-wazuh');
-      vA.currentTime = 0;
-      vW.currentTime = 0;
-      vA.play().catch(() => {});
-      vW.play().catch(() => {});
-      updatePlayPauseBtn();
-    }
-
-    function videoDemoSeek(val) {
-      const vA = document.getElementById('video-attacker');
-      const vW = document.getElementById('video-wazuh');
-      const t = (val / 100) * vA.duration;
-      if (!isNaN(t)) { vA.currentTime = t; vW.currentTime = t; }
-    }
-
-    function videoDemoSpeed(val) {
-      const vA = document.getElementById('video-attacker');
-      const vW = document.getElementById('video-wazuh');
-      vA.playbackRate = parseFloat(val);
-      vW.playbackRate = parseFloat(val);
-    }
-
-    function updatePlayPauseBtn() {
-      const vA = document.getElementById('video-attacker');
-      const btn = document.getElementById('vd-playpause');
-      if (!btn) return;
-      btn.textContent = vA.paused ? '▶ PLAY' : '⏸ PAUSE';
-    }
-
-    function updateDuration() {
-      const vA = document.getElementById('video-attacker');
-      const durEl = document.getElementById('vd-duration');
-      if (durEl && !isNaN(vA.duration)) durEl.textContent = fmtTime(vA.duration);
-    }
-
-    function fmtTime(s) {
-      const m = Math.floor(s / 60);
-      const sec = Math.floor(s % 60).toString().padStart(2, '0');
-      return m + ':' + sec;
-    }
-
-    // ESC key closes overlay
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeVideoDemo();
-    });
-
     // ===== SIMULATION DETAIL PANEL TOGGLE =====
     function toggleSimDetail(detailId, cardId) {
       const detail = document.getElementById(detailId);
@@ -1440,36 +1239,8 @@
       }
     }
 
-    // ===== SYNCHRONIZED VIDEO CONTROLS & PHASE LOAD =====
+    // ===== PHASE LOAD =====
     document.addEventListener('DOMContentLoaded', () => {
-      const vA = document.getElementById('video-attacker');
-      const vW = document.getElementById('video-wazuh');
-
-      if (vA && vW) {
-        let isSyncing = false;
-
-        // Update seek bar and timer during playback
-        vA.addEventListener('timeupdate', () => {
-          const seekEl = document.getElementById('vd-seek');
-          const curEl  = document.getElementById('vd-current');
-          if (seekEl && !isNaN(vA.duration)) seekEl.value = (vA.currentTime / vA.duration) * 100;
-          if (curEl) curEl.textContent = fmtTime(vA.currentTime);
-
-          // Drift correction
-          if (isSyncing) return;
-          if (Math.abs(vA.currentTime - vW.currentTime) > 0.2) {
-            isSyncing = true;
-            vW.currentTime = vA.currentTime;
-            isSyncing = false;
-          }
-        });
-
-        // Update play/pause button on external state changes
-        ['play','pause'].forEach(ev => {
-          vA.addEventListener(ev, updatePlayPauseBtn);
-        });
-      }
-
       // Load specific phase from URL query param or hash
       const urlParams = new URLSearchParams(window.location.search);
       const phaseParam = urlParams.get('phase');
@@ -1483,6 +1254,7 @@
       }
     });
   </script>
+  <script src="image-viewer.js"></script>
 </body>
 
 </html>

@@ -563,16 +563,28 @@ body:has(.hero) .navbar:not(.scrolled) {
 
 .best-project-heading {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--spacing-sm);
+  min-height: 28px;
+  margin-bottom: var(--spacing-xs);
+}
+
+.best-project-heading .card-title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
 }
 
 .best-project-github {
   position: relative;
   z-index: 2;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  width: 28px;
+  height: 28px;
   color: var(--color-text-light);
   transition: color var(--transition-normal);
 }
@@ -718,11 +730,33 @@ pre {
 
 .tiny-tag {
   font-size: 0.75rem;
-  padding: 2px 8px;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 3px 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--glass-border);
-  border-radius: 12px;
+  border-radius: 999px;
   color: var(--color-secondary);
+}
+
+.artifact-box,
+.learning-section-simple {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.artifact-box h4,
+.artifact-box h5 {
+  border: none !important;
+  border-bottom: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  text-transform: none;
 }
 
 .card-action {
@@ -1072,13 +1106,6 @@ pre {
   border: 0;
   overflow: hidden;
   background: rgba(5, 8, 14, 0.96);
-}
-
-.terraform-diagram-viewer::backdrop {
-  background: rgba(5, 8, 14, 0.94);
-}
-
-.lan-diagram-viewer {
   opacity: 0;
   transform: scale(0.96) translateY(8px);
   transition:
@@ -1088,12 +1115,12 @@ pre {
     overlay 300ms allow-discrete;
 }
 
-.lan-diagram-viewer[open] {
+.terraform-diagram-viewer[open] {
   opacity: 1;
   transform: scale(1) translateY(0);
 }
 
-.lan-diagram-viewer::backdrop {
+.terraform-diagram-viewer::backdrop {
   background: transparent;
   transition:
     background-color 240ms ease,
@@ -1101,24 +1128,24 @@ pre {
     overlay 300ms allow-discrete;
 }
 
-.lan-diagram-viewer[open]::backdrop {
+.terraform-diagram-viewer[open]::backdrop {
   background: rgba(5, 8, 14, 0.94);
 }
 
 @starting-style {
-  .lan-diagram-viewer[open] {
+  .terraform-diagram-viewer[open] {
     opacity: 0;
     transform: scale(0.96) translateY(8px);
   }
 
-  .lan-diagram-viewer[open]::backdrop {
+  .terraform-diagram-viewer[open]::backdrop {
     background: transparent;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lan-diagram-viewer,
-  .lan-diagram-viewer::backdrop {
+  .terraform-diagram-viewer,
+  .terraform-diagram-viewer::backdrop {
     transition: none;
   }
 }
@@ -2117,6 +2144,48 @@ ul.skill-proof-content {
   font-size: var(--font-size-md);
 }
 
+.image-viewer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4vh 4vw;
+  background: rgba(10, 12, 16, 0.92);
+  backdrop-filter: blur(10px);
+  cursor: zoom-out;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.image-viewer-overlay.is-open {
+  opacity: 1;
+}
+
+.image-viewer-overlay img {
+  display: block;
+  max-width: 92vw;
+  max-height: 92vh;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  object-fit: contain;
+  transform: scale(0.95);
+  transition: transform 250ms ease;
+}
+
+.image-viewer-overlay.is-open img {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer-overlay,
+  .image-viewer-overlay img {
+    transition: none;
+  }
+}
+
 /* Hover effect for zoomable images */
 .zoom-img {
   cursor: pointer;
@@ -2127,6 +2196,26 @@ ul.skill-proof-content {
 }
 
 .zoom-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
+}
+
+.project-visuals img,
+.screenshot-gallery img,
+.screenshot-list img,
+.artifact-box img,
+.main-image,
+.screenshot-img {
+  cursor: zoom-in;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.project-visuals img:hover,
+.screenshot-gallery img:hover,
+.screenshot-list img:hover,
+.artifact-box img:hover,
+.main-image:hover,
+.screenshot-img:hover {
   transform: scale(1.02);
   box-shadow: 0 5px 15px rgba(0, 217, 255, 0.3);
 }
@@ -2144,6 +2233,17 @@ ul.skill-proof-content {
   /* Remove padding to fill edges */
   object-position: top center;
   /* Focus on top part often has diagram headers */
+}
+
+.terraform-section-heading {
+  display: block;
+  width: fit-content;
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.9rem;
+  color: var(--color-accent);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
 }
 
 /* Detail Page Header Updates */

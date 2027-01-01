@@ -10,7 +10,7 @@
   <meta name="author" content="Zayan Parpia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2-family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -19,7 +19,7 @@
   <div id="video-demo-overlay" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:#060810;z-index:99999;flex-direction:column;align-items:stretch;">
     <!-- Top bar: title + close -->
     <div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px;height:44px;flex-shrink:0;background:rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.08);">
-      <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.55);text-transform:uppercase;">Dual-Stream Demo — Linux Privilege Escalation Detection</span>
+      <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;color:rgba(255,255,255,0.55);text-transform:uppercase;">Dual-Stream Demo - Linux Privilege Escalation Detection</span>
       <button onclick="closeVideoDemo()" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:#fff;font-size:1.1rem;font-weight:700;width:34px;height:34px;border-radius:50%;cursor:pointer;line-height:1;transition:background 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(255,60,60,0.6)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">✕</button>
     </div>
 
@@ -27,7 +27,7 @@
     <div style="display:flex;flex-direction:column;flex:1;min-height:0;">
       <!-- Top pane: Attacker Console -->
       <div style="flex:1;min-height:0;position:relative;">
-        <div style="position:absolute;top:0;left:0;right:0;height:22px;background:rgba(220,53,69,0.75);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;color:#fff;text-transform:uppercase;z-index:2;">🔴&nbsp; Attacker Console</div>
+        <div style="position:absolute;top:0;left:0;right:0;height:22px;background:rgba(220,53,69,0.75);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;color:#fff;text-transform:uppercase;z-index:2;">Attacker Console</div>
         <video id="video-attacker" muted style="width:100%;height:100%;object-fit:contain;background:#000;display:block;padding-top:22px;box-sizing:border-box;">
           <source src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Video Demo/Linux Password guessing.mp4" type="video/mp4">
         </video>
@@ -38,7 +38,7 @@
 
       <!-- Bottom pane: Wazuh SIEM -->
       <div style="flex:1;min-height:0;position:relative;">
-        <div style="position:absolute;top:0;left:0;right:0;height:22px;background:rgba(0,112,243,0.75);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;color:#fff;text-transform:uppercase;z-index:2;">🔵&nbsp; Wazuh SIEM Dashboard</div>
+        <div style="position:absolute;top:0;left:0;right:0;height:22px;background:rgba(0,112,243,0.75);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;letter-spacing:0.12em;color:#fff;text-transform:uppercase;z-index:2;">Wazuh SIEM Dashboard</div>
         <video id="video-wazuh" muted style="width:100%;height:100%;object-fit:contain;background:#060a14;display:block;padding-top:22px;box-sizing:border-box;">
           <source src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Video Demo/Wazuh Dashboard Password Guessing.mp4" type="video/mp4">
         </video>
@@ -147,7 +147,7 @@
           <!-- Telemetry & Alert Evidence -->
           <div style="margin-top:2rem;">
             <h4 style="color:var(--color-accent);margin-bottom:1rem;">Telemetry &amp; Alert Evidence</h4>
-            <p style="margin-bottom:1.5rem;font-size:0.95rem;color:var(--color-text-gray);">Visual evidence of each attack phase — endpoint status, terminal execution, and corresponding Wazuh rule triggers.</p>
+            <p style="margin-bottom:1.5rem;font-size:0.95rem;color:var(--color-text-gray);">Visual evidence of each attack phase - endpoint status, terminal execution, and corresponding Wazuh rule triggers.</p>
             
             <div class="screenshot-gallery" style="display:flex;flex-direction:column;gap:var(--spacing-md);">
 
@@ -162,27 +162,27 @@
               </div>
 
               <div class="screenshot-item">
-                <div class="screenshot-meta"><h4>Wazuh Rule 5557 — Failed Authentication Alert</h4><p>Wazuh parses the auth log and fires rule 5557 (Level 5) per failed <code>sudo</code>. Custom rule 100002 aggregates 3 failures within 5 minutes into a high-severity brute-force alert.</p></div>
+                <div class="screenshot-meta"><h4>Wazuh Rule 5557 - Failed Authentication Alert</h4><p>Wazuh parses the auth log and fires rule 5557 (Level 5) per failed <code>sudo</code>. Custom rule 100002 aggregates 3 failures within 5 minutes into a high-severity brute-force alert.</p></div>
                 <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/Rule 5557.png" alt="Wazuh Rule 5557" class="main-image zoom-img">
               </div>
 
               <div class="screenshot-item">
-                <div class="screenshot-meta"><h4>Wazuh Rule 5403 — Successful Sudo Session (Phase 2)</h4><p>Alert triggered when valid credentials are used for elevation. Wazuh logs the session, command, and user context.</p></div>
+                <div class="screenshot-meta"><h4>Wazuh Rule 5403 - Successful Sudo Session (Phase 2)</h4><p>Alert triggered when valid credentials are used for elevation. Wazuh logs the session, command, and user context.</p></div>
                 <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/Rule 5403.png" alt="Wazuh Rule 5403" class="main-image zoom-img">
               </div>
 
               <div class="screenshot-item">
-                <div class="screenshot-meta"><h4>Wazuh FIM Alert — Sudoers File Modified (Phase 3)</h4><p>FIM detects an edit to <code>/etc/sudoers</code>, generating an immediate alert with file hash and modification timestamp.</p></div>
+                <div class="screenshot-meta"><h4>Wazuh FIM Alert - Sudoers File Modified (Phase 3)</h4><p>FIM detects an edit to <code>/etc/sudoers</code>, generating an immediate alert with file hash and modification timestamp.</p></div>
                 <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/sudoers file edit.png" alt="Sudoers FIM Alert" class="main-image zoom-img">
               </div>
 
               <div class="screenshot-item">
-                <div class="screenshot-meta"><h4>Wazuh Alert — User Added to Sudo Group (Phase 4)</h4><p>Auditd syscall log captures the <code>usermod</code> call adding a test account to the <code>sudo</code> group, confirming persistent privileged access.</p></div>
+                <div class="screenshot-meta"><h4>Wazuh Alert - User Added to Sudo Group (Phase 4)</h4><p>Auditd syscall log captures the <code>usermod</code> call adding a test account to the <code>sudo</code> group, confirming persistent privileged access.</p></div>
                 <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/User Group MOD.png" alt="User Group MOD Alert" class="main-image zoom-img">
               </div>
 
               <div class="screenshot-item">
-                <div class="screenshot-meta"><h4>Wazuh Rule 510 — Host Security Assessment</h4><p>System integrity audit alert summarising host-level configuration checks during the simulation window.</p></div>
+                <div class="screenshot-meta"><h4>Wazuh Rule 510 - Host Security Assessment</h4><p>System integrity audit alert summarising host-level configuration checks during the simulation window.</p></div>
                 <img src="SIEM Project V1/attack-simulations/Linux Privilege Escalation Detection/Screenshots/Wazuh 510 Triggerd.png" alt="Wazuh Rule 510" class="main-image zoom-img">
               </div>
 
@@ -242,14 +242,14 @@
                 </summary>
                 <div style="margin-top:1rem;padding-left:1.5rem;border-left:2px solid var(--color-accent);">
                   <ul style="list-style:none;display:flex;flex-direction:column;gap:0.5rem;color:var(--color-text-gray);font-size:0.95rem;">
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Define attack scope and map to MITRE ATT&amp;CK</li>
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Verify Endpoint II is online and monitored in Wazuh</li>
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 1: Simulate failed sudo brute-force</li>
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 1: Deploy custom correlation rule 100002</li>
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 2: Simulate successful sudo escalation to root</li>
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 3: Modify /etc/sudoers and capture FIM alert</li>
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Phase 4: Add user to sudo group, track via Auditd</li>
-                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);">&#10003;</span> Generate simulation topology architecture diagram</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Define attack scope and map to MITRE ATT&amp;CK</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Verify Endpoint II is online and monitored in Wazuh</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 1: Simulate failed sudo brute-force</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 1: Deploy custom correlation rule 100002</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 2: Simulate successful sudo escalation to root</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 3: Modify /etc/sudoers and capture FIM alert</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Phase 4: Add user to sudo group, track via Auditd</li>
+                    <li style="display:flex;align-items:center;gap:0.5rem;"><span style="color:var(--color-accent);"></span> Generate simulation topology architecture diagram</li>
                     <li style="display:flex;align-items:center;gap:0.85rem;"><span style="color:var(--color-secondary);font-weight:bold;">→</span> Phase 5: SUID binary detection (In Progress)</li>
                     <li style="display:flex;align-items:center;gap:0.85rem;"><span style="color:var(--color-secondary);font-weight:bold;">→</span> Phase 6: chmod/chown abuse detection (In Progress)</li>
                   </ul>
@@ -457,6 +457,7 @@
       }
     });
   </script>
+  <script src="image-viewer.js"></script>
 </body>
 
 </html>

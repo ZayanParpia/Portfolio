@@ -9,7 +9,7 @@
   <meta name="author" content="Zayan Parpia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2-family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -79,7 +79,7 @@
 
         <div class="project-info">
           <h3>What I Built</h3>
-          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">A text-based Python chat application built with TCP sockets for group messages and direct peer-to-peer conversations. Group-chat clients connect to the server on port 5512; accepted direct messages move to a separate peer connection on port 2009. The chat code uses Python standard-library modules and requires no third-party packages. <code>Server.py</code> imports <code>tkinter</code> but does not create a GUI.</p>
+          <p style="margin-bottom:var(--spacing-sm);line-height:1.6;">A text-based Python chat application built with TCP sockets for group messages and direct peer-to-peer conversations. Group-chat clients connect to the server on port 5512; accepted direct messages move to a separate peer connection on port 2009. The chat code uses Python standard-library modules and requires no third-party packages.</p>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">How It Works</h4>
           <ol style="margin:var(--spacing-sm) 0 0 1.25rem;color:var(--color-text-gray);font-size:0.95rem;line-height:1.6;display:flex;flex-direction:column;gap:0.6rem;">
@@ -100,9 +100,9 @@
 
           <div class="artifact-box">
             <h4 style="margin-bottom:0.75rem;color:var(--color-accent);">Run the Project</h4>
-            <p style="margin:0 0 0.5rem;color:var(--color-text-gray);font-size:0.9rem;">Terminal 1 — start the server:</p>
+            <p style="margin:0 0 0.5rem;color:var(--color-text-gray);font-size:0.9rem;">Terminal 1 - start the server:</p>
             <pre><code>python Server.py</code></pre>
-            <p style="margin:0.75rem 0 0.5rem;color:var(--color-text-gray);font-size:0.9rem;">Terminal 2 and later — start clients:</p>
+            <p style="margin:0.75rem 0 0.5rem;color:var(--color-text-gray);font-size:0.9rem;">Terminal 2 and later - start clients:</p>
             <pre><code>python Client.py</code></pre>
             <p style="margin-top:0.75rem;color:var(--color-text-gray);font-size:0.9rem;line-height:1.6;">Enter the server's reachable IP address and port 5512. The machines must be able to reach one another; for DMs, the requester must also be able to connect to the target's port 2009.</p>
           </div>
@@ -129,7 +129,7 @@
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Message Exports</h4>
           <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">The scripts create <code>EXPORT/</code> relative to the directory they run from. The server logs group-chat payloads with sender IP and timestamp; clients log received server data. DM scripts label sent messages <code>YOU</code> and identify received messages by peer. The server and DM scripts use <code>EXPORT.md</code> unless it already exists, then choose a date-named file; the client switches to a date-and-time filename when its default already exists.</p>
 
-          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Concurrency and Network Design</h4>
+          <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Network Design</h4>
           <p style="margin-top:var(--spacing-sm);line-height:1.6;color:var(--color-text-gray);">Receiving runs on separate threads so terminal input does not block incoming messages. The server uses a handler thread per client, a broadcast worker, and a command thread to serve multiple clients. All traffic is plain UTF-8 text over TCP: the code reads up to 1024 bytes per <code>recv()</code> call and does not implement message framing, encryption, or authentication. The client retries the server address after a DNS lookup failure, but selected send errors are suppressed and some unhandled file, socket, or input errors can still stop a script or thread.</p>
 
           <h4 style="margin-top:var(--spacing-md);color:var(--color-accent);">Error Handling and Limitations</h4>
@@ -187,6 +187,7 @@
       if (event.target === diagramViewer) diagramViewer.close();
     });
   </script>
+  <script src="image-viewer.js"></script>
 </body>
 
 </html>

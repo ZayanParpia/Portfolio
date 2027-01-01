@@ -236,7 +236,7 @@ if (contactForm) {
       // Show success feedback
       const submitBtn = contactForm.querySelector('.submit-btn');
       const originalText = submitBtn.textContent;
-      submitBtn.textContent = '✓ Message Sent!';
+      submitBtn.textContent = 'Message Sent!';
       submitBtn.style.background = 'linear-gradient(135deg, #00d9ff, #00ff88)';
 
       // Reset form
@@ -310,7 +310,7 @@ const debouncedScrollHandler = debounce(() => {
 window.addEventListener('scroll', debouncedScrollHandler);
 
 // ===== CONSOLE MESSAGE =====
-console.log('%c👋 Welcome to my Portfolio! ', 'color: #00d9ff; font-size: 20px; font-weight: bold;');
+console.log('%cWelcome to my Portfolio! ', 'color: #00d9ff; font-size: 20px; font-weight: bold;');
 console.log('%cInterested in the code? Check out the source or reach out!', 'color: #888; font-size: 14px;');
 
 
